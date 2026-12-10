@@ -68,7 +68,7 @@ function transitions(S, j, reste) {
     }
   }
   // Musique de suspense pendant les 5 dernières secondes (arrêtée par la pause, la validation de tous ou la fin du temps).
-  const tension = S.phase === "question" && !S.pause && !S.attente && j.joue && reste > 0 && reste <= 5;
+  const tension = !g.sansSuspense && S.phase === "question" && !S.pause && !S.attente && j.joue && reste > 0 && reste <= 5;
   if (tension && !vu.tension) suspense(reste); else if (!tension && vu.tension) arreterSuspense();
   vu.tension = tension; document.body.classList.toggle("tension", tension);
   vu.etape = etape; vu.pause = !!S.pause; vu.reste = reste;

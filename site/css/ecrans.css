@@ -7,8 +7,8 @@
 #chargement .logo span{animation:tourne 1s ease-in-out infinite}
 
 #bandeau{background:var(--pif);padding:6px;text-align:center}
-.barre{max-width:420px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.barre button{min-height:44px;padding:0 12px;font-size:18px}
+.barre{max-width:420px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.barre button{min-height:44px;padding:0 10px;font-size:17px}
 #aide{background:var(--bleu)}
 #son[aria-pressed="false"]{text-decoration:line-through}
 

@@ -1,0 +1,10 @@
+/* Coucouleurs : palette de 96 teintes (12 colonnes x 8 rangées, la dernière est celle des gris). */
+.cc-mot{align-items:center;text-align:center;padding:8px 12px}
+.cc-mot p{margin:0;font-size:17px}
+.cc-mot h2{font-size:clamp(30px,9vw,44px);text-transform:capitalize}
+.cc-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;padding:4px;background:#fff;border:3px solid var(--encre);border-radius:12px 6px 10px 8px}
+.cc-case{position:relative;aspect-ratio:1;min-height:0;min-width:0;padding:0;border:1px solid rgba(31,42,68,.35);border-radius:3px;font-size:10px}
+.cc-case:disabled{cursor:default;opacity:1}
+.cc-case.choisie{outline:3px solid var(--encre);outline-offset:1px;z-index:2;box-shadow:0 0 0 5px #fff;transform:scale(1.18)}
+.cc-marques{position:absolute;inset:-3px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;z-index:3}
+.cc-marques i{font-style:normal;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;margin:-3px;animation:boing .5s ease-out both}
