@@ -1,0 +1,13 @@
+/* Chat vocal : bandeau des joueurs présents ; un joueur qui parle a un halo à sa couleur. */
+#voix-liste{max-width:420px;margin:6px auto 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 max(16px,env(safe-area-inset-left,0px))}
+#voix-liste[hidden]{display:none}
+.voix-pion{min-height:36px;padding:0 10px;font-size:16px;border:2px solid var(--c);border-radius:999px;background:#fff}
+.voix-pion.soi{opacity:1}
+.voix-pion.sourd{opacity:.5;text-decoration:line-through}
+.pion-v{display:inline-block;min-width:18px;text-align:center;color:var(--c);border-radius:50%}
+.pion-v.parle{animation:voix-halo .5s ease-in-out infinite alternate}
+.voix-note{flex-basis:100%;text-align:center;font-size:15px}
+#voix-btn.coupe{background:#fecaca}
+#voix-btn[aria-pressed="true"]{background:#d4f5d0}
+@keyframes voix-halo{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent);transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.pion-v.parle{animation:none;background:var(--fluo)}}

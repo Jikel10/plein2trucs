@@ -1,0 +1,32 @@
+/* Base : papier de cahier, jetons de couleur et éléments communs à tous les écrans. */
+:root{--papier:#FBFAF4;--ligne:#D5E2F2;--encre:#1F2A44;--fluo:#FFE266;--pif:#FFD6B0;--bleu:#CFE0FF;--blanc:#fff;--alerte:#B91C1C;
+--titre:'Caveat Brush','Comic Sans MS','Chalkboard SE',cursive;--texte:'Patrick Hand','Comic Sans MS','Chalkboard SE',cursive}
+html{background:var(--papier)}
+body{margin:0;min-height:100vh;background:var(--papier) repeating-linear-gradient(transparent 0 27px,var(--ligne) 27px 28px);color:var(--encre);font:20px/1.35 var(--texte)}
+[hidden]{display:none!important}
+a{color:#1D4ED8}
+main{max-width:420px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;text-align:center}
+h1,h2{font-family:var(--titre);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:42px}h2{font-size:28px}p{margin:0}
+
+.carte{background:var(--blanc);border:3px solid var(--encre);border-radius:18px 8px 16px 10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.carte.vide{border-style:dashed}
+.haut{display:flex;justify-content:space-between}
+.fluo{background:var(--fluo);padding:8px}
+
+button{font:22px var(--texte);color:var(--encre);background:var(--blanc);border:3px solid var(--encre);border-radius:14px 8px 12px 10px;min-height:52px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:active:not(:disabled){transform:translateY(2px)}
+button.fort{background:var(--fluo);font:28px var(--titre)}
+button.choix{text-align:left;padding:12px}
+button.choix[aria-pressed="true"]{background:var(--fluo)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #1D4ED8;outline-offset:2px}
+
+input{font:26px var(--texte);text-align:center;border:3px solid var(--encre);border-radius:12px;min-height:52px;width:100%;box-sizing:border-box;text-transform:uppercase}
+
+/* Une ligne par joueur : sa couleur entoure la ligne (--c), son symbole l'accompagne. */
+.ligne{display:flex;justify-content:space-between;gap:8px;background:var(--blanc);border:2px solid var(--encre);padding:6px 12px;text-align:left}
+.ligne.vide{border-style:dashed}
+.ligne.fluo{background:var(--fluo)}
+.ligne.j,.carte.j{border:5px solid var(--c);border-radius:14px 8px 12px 10px}
+.pion{color:var(--c);font-weight:700}

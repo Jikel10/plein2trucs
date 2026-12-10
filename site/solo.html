@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Juste Pif en solo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ecrans.css">
+<link rel="stylesheet" href="css/jeux/pif.css">
+<link rel="stylesheet" href="css/solo.css">
+</head>
+<body>
+<p class="retour"><a href="index.html">Retour à l'accueil</a></p>
+<div class="barre"><button id="aide" aria-haspopup="dialog">? Aide</button></div>
+<main id="app" aria-live="polite"></main>
+<dialog id="regles" aria-labelledby="t-regles">
+<h2 id="t-regles">Comment jouer ?</h2>
+<ul>
+<li>Chaque réponse est un <b>nombre</b>. Tu ne sais pas ? Devine au flair !</li>
+<li>Tape ton nombre puis touche <b>Valider</b>. À la fin du chrono, le nombre affiché est validé tout seul.</li>
+<li>Plus tu es près, plus tu marques : exact <b>3 points</b>, très proche <b>2</b>, pas loin <b>1</b>, trop loin <b>0</b>.</li>
+<li>« Très proche » dépend de la question. L'écart accepté s'affiche avec la réponse.</li>
+<li>10 questions, 30 points au maximum. 18 ou plus : Pif en Or. Moins de 9 : Nez Bouché.</li>
+</ul>
+<p><b>Exemple :</b> la réponse est 88 et « très proche » vaut à 3 près. Entre 85 et 91, tu gagnes 2 points (3 si tu dis 88).</p>
+<p id="pause" class="fluo">Chrono en pause, prends ton temps.</p>
+<button class="fort" id="fermer">J'ai compris !</button>
+</dialog>
+<script type="module" src="js/solo.js"></script>
+</body>
+</html>

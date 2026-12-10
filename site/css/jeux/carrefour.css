@@ -1,0 +1,47 @@
+/* Le carrefour infernal : jauge d'énervement, scène carrée, boutons de feux par bras. */
+.cx-ecran{display:flex;flex-direction:column;gap:6px;min-height:380px}
+.cx-ecran .haut{align-items:baseline;gap:6px;font-size:18px}
+.cx-ecran #temps{font-size:28px;margin:0}
+.cx-nom{font-family:var(--titre);font-size:20px;line-height:1.1}
+
+.cx-jauge{display:flex;align-items:center;gap:8px}
+.cx-visage{font-size:30px;line-height:1;transition:transform .2s}
+.cx-jauge.furieux .cx-visage,.cx-jauge.explose .cx-visage{animation:cx-tremble .25s linear infinite}
+.cx-barre{position:relative;flex:1;height:26px;border:3px solid var(--encre);border-radius:14px 6px 12px 8px;background:#fff;overflow:hidden}
+.cx-barre i{position:absolute;inset:0 auto 0 0;width:0;background:#86d37a;transition:width .45s linear,background .3s}
+.cx-barre span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.06em;text-transform:uppercase;mix-blend-mode:multiply}
+.cx-jauge.tendu .cx-barre i{background:#ffd34d}
+.cx-jauge.furieux .cx-barre i{background:#ff9a3c}
+.cx-jauge.explose .cx-barre i{background:#e5484d;animation:cx-pulse .4s ease-in-out infinite alternate}
+.cx-jauge b{font:22px var(--titre);min-width:58px;text-align:right}
+
+.cx-scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cx-scene canvas{display:block;border:3px solid var(--encre);border-radius:18px 8px 16px 10px;background:var(--papier);touch-action:manipulation;max-width:100%}
+.cx-bulle{position:absolute;left:50%;top:8px;transform:translate(-50%,-30px);background:var(--fluo);border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:2px 12px;font-size:18px;white-space:nowrap;opacity:0;pointer-events:none;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.cx-bulle.vu{animation:cx-bulle 2.4s ease-out forwards}
+.cx-renfort{font-size:16px;margin:0;text-align:center}
+
+/* Une ligne par bras : gros bouton de feu + petit bouton de dépassement. Le bord prend la couleur du joueur. */
+.cx-cmd{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cx-cmd.n1{grid-template-columns:1fr}
+.cx-bras{display:grid;grid-template-columns:1fr 54px;gap:4px;--c:var(--encre)}
+.cx-bras button{border-color:var(--c);min-height:50px;padding:0 6px}
+.cx-feu{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px}
+.cx-led{width:18px;height:18px;border-radius:50%;border:2px solid var(--encre);background:#e5484d;flex:none;box-shadow:0 0 0 0 transparent}
+.cx-feu.veut .cx-led{background:#ffb020;animation:cx-pulse .5s ease-in-out infinite alternate}
+.cx-feu.vert{background:#d4f5d0}
+.cx-feu.vert .cx-led{background:#2fbf5b;box-shadow:0 0 8px 2px #2fbf5b88}
+.cx-feu.orange .cx-led{background:#ffb020}
+.cx-feu.orange{background:#fff1c9}
+.cx-dep{font-size:26px;line-height:1}
+.cx-dep:disabled{opacity:.35;cursor:default}
+.cx-dep.pret{background:var(--fluo);animation:cx-pulse .5s ease-in-out infinite alternate}
+
+.cx-bilan.ok{background:#e4f8de}
+.cx-bilan.ko{background:#fde0e0}
+
+@keyframes cx-tremble{0%{transform:translate(-1px,0) rotate(-4deg)}50%{transform:translate(1px,1px) rotate(4deg)}100%{transform:translate(0,-1px) rotate(-3deg)}}
+@keyframes cx-pulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+@keyframes cx-bulle{0%{opacity:0;transform:translate(-50%,-30px)}10%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media (prefers-reduced-motion:reduce){.cx-visage,.cx-led,.cx-dep.pret,.cx-barre i{animation:none!important}}
+@media (max-height:640px){.cx-nom{font-size:16px}.cx-bras button{min-height:42px}.cx-renfort{display:none}}

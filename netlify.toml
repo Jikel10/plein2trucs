@@ -1,0 +1,4 @@
+# Netlify lit ce fichier tout seul : rien à saisir dans son interface.
+[build]
+  command = "node outils/liste-jeux.mjs"
+  publish = "site"

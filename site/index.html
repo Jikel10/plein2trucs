@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plein2trucs</title>
+<meta name="theme-color" content="#FBFAF4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ecrans.css">
+<link rel="stylesheet" href="css/serie.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/voix.css">
+</head>
+<body>
+<div id="chargement" role="status">
+  <div class="logo" style="font-size:48px">Plein<span>2</span>trucs</div>
+  <p>On cherche le truc... on en a plein, c'est ça le problème.</p>
+</div>
+<div id="bandeau" role="status" hidden></div>
+<div class="barre">
+  <button id="voix-btn" hidden aria-pressed="false">🎤 Voix</button>
+  <button id="voix-quit" hidden title="Quitter le chat vocal">✕ Voix</button>
+  <button id="pause-btn" hidden>Pause</button>
+  <button id="son" aria-pressed="true">Son : oui</button>
+  <button id="aide" aria-haspopup="dialog">? Aide</button>
+</div>
+<div id="voix-liste" hidden aria-label="Chat vocal"></div>
+<main id="app"></main>
+<dialog id="regles" aria-labelledby="regles-titre">
+  <h2 id="regles-titre">Comment jouer ?</h2>
+  <ul id="aide-liste"></ul>
+  <p>Lire cette aide ne met pas le jeu en pause.</p>
+  <button class="fort" id="fermer">J'ai compris !</button>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* Le Juste Pif */
+#saisie{font:52px var(--titre);border-bottom:4px solid var(--encre);align-self:center;min-width:180px}
+.pave{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.couronne{display:inline-block;font-size:1.4em;transform:rotate(-12deg);animation:tombe .6s ease-out .5s both}

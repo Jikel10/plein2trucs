@@ -1,0 +1,1 @@
+{ "name": "plein2trucs", "private": true, "scripts": { "jeux": "node outils/liste-jeux.mjs" } }
