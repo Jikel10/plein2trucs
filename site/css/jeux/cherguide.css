@@ -1,0 +1,52 @@
+/* Cher guide : damier de l'élu, mini-jeux des guides. */
+.cg-ecran{display:flex;flex-direction:column;gap:6px;min-height:380px}
+.cg-ecran .haut{align-items:baseline;gap:6px;font-size:18px}
+.cg-ecran #temps{font-size:26px;margin:0}
+.cg-vies{font-size:26px;color:#DC2626;letter-spacing:.05em}
+.cg-dist{font-size:18px}.cg-dist.danger{color:var(--alerte);font-weight:700;animation:cg-pulse .5s ease-in-out infinite alternate}
+.cg-scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cg-scene canvas{display:block;touch-action:none;border-radius:10px;max-width:100%}
+.cg-bulle{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--fluo);border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:3px 14px;font-size:20px;white-space:nowrap;opacity:0;pointer-events:none;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.cg-bulle.vu{animation:cg-bulle 4s ease-out forwards}
+.cg-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cg-fleche{min-height:58px;font-size:28px;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cg-fleche:active{background:var(--fluo)}
+
+/* Guide : suivi de la traversée */
+.cg-piste{position:relative;height:30px;margin:4px 16px;border-bottom:4px solid var(--encre)}
+.cg-piste i{position:absolute;bottom:-2px;font-style:normal;font-size:22px;transform:translateX(-50%);transition:left .4s linear}
+.cg-piste b{position:absolute;right:-12px;bottom:0;font-size:22px}
+.cg-info{margin:0;text-align:center;font-size:17px}
+.cg-defi{display:flex;flex-direction:column;gap:8px}
+.cg-defi-tete{display:flex;justify-content:space-between;align-items:baseline}
+.cg-defi-tete b{font:26px var(--titre);font-weight:400}
+.cg-barre{height:12px;border:3px solid var(--encre);border-radius:8px;background:#fff;overflow:hidden}
+.cg-barre i{display:block;height:100%;width:100%;background:#7bc96f}
+.cg-consigne{margin:0;font-size:17px}
+.cg-zone{display:flex;flex-direction:column;gap:8px}
+.cg-q{margin:0;font:24px/1.2 var(--titre);text-align:center}
+.cg-gros{font-size:42px}
+.cg-petit{margin:0;text-align:center;font-size:15px;min-height:1em}
+.cg-btn{min-height:52px;font-size:20px;line-height:1.15;padding:6px 10px}
+.cg-resultat{text-align:center;padding:24px 8px;border:3px solid var(--encre);border-radius:18px 8px 16px 10px;background:#fff}
+.cg-resultat.ok{background:#d4f5d0}.cg-resultat.ko{background:#fecaca}
+.cg-resultat h2{font-size:34px}.cg-resultat p{margin:4px 0 0}
+.cg-pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cg-pad{min-height:96px;font-size:34px;color:#fff;background:var(--c);opacity:.45;transition:opacity .1s,transform .1s}
+.cg-pad.allume{opacity:1;transform:scale(1.04);box-shadow:0 0 14px var(--c)}
+.cg-ordre{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cg-rond{min-height:0;aspect-ratio:1;border-radius:50%;font-size:24px;padding:0;background:var(--fluo)}
+.cg-rond.fait{opacity:.2}
+.cg-intrus{display:grid;grid-template-columns:repeat(var(--g),1fr);gap:4px}
+.cg-sym{min-height:0;aspect-ratio:1;padding:0;font-size:clamp(16px,5vw,26px);border-width:2px;border-radius:8px}
+.cg-mot{min-height:54px;font:38px var(--titre);text-align:center;letter-spacing:.12em;border-bottom:4px solid var(--encre)}
+.cg-lettres{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cg-lettre{min-width:52px;font-size:26px;padding:0}
+.cg-choix4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cg-choix4 .cg-btn{font-size:28px;min-height:64px}
+.secoue{animation:cg-sec .3s}
+@keyframes cg-sec{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes cg-pulse{from{opacity:.6}to{opacity:1}}
+@keyframes cg-bulle{0%{opacity:0;transform:translate(-50%,10px)}8%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cg-dist.danger,.cg-bulle.vu,.cg-pad{animation:none;transition:none}}
+@media (max-height:640px){.cg-fleche{min-height:48px}}
