@@ -1,0 +1,23 @@
+/* Nucleo : quartier 9 x 9, herbe, maisons, flammes. */
+.nu-grille{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;padding:4px;background:#fff;border:3px solid var(--encre);border-radius:12px 6px 10px 8px;max-width:400px;width:100%;margin:0 auto;box-sizing:border-box}
+.nu-case{aspect-ratio:1;min-width:0;min-height:0;padding:0;margin:0;border:1px solid rgba(31,42,68,.3);border-radius:3px;background:#e4f2d5;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,4vw,20px);line-height:1;color:#6b7280}
+button.nu-case{cursor:pointer;min-height:0}
+button.nu-case:hover{background:#d3eac0}
+.nu-case.maison{background:#f2c9a0;border-color:#8b5e34}
+.nu-case.touche{background:#fecaca;border-color:var(--alerte)}
+.nu-case.ruine{background:#a16207;border-color:#451a03}
+.nu-case.viseur{background:var(--fluo);outline:3px solid var(--encre);outline-offset:-1px;transform:scale(1.12);z-index:1;animation:nu-vise .5s ease-in-out infinite alternate}
+@keyframes nu-vise{from{box-shadow:0 0 0 0 rgba(31,42,68,.5)}to{box-shadow:0 0 0 4px rgba(31,42,68,0)}}
+.nu-puces{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.nu-puce{min-height:40px;padding:0 10px;font-size:17px;border-color:var(--c);border-radius:999px}
+.nu-puce[aria-pressed="true"]{background:var(--fluo)}
+.nu-legende,.nu-glob{margin:0;text-align:center;font-size:16px}
+.nu-journal{display:flex;flex-direction:column;gap:2px;min-height:60px}
+.nu-journal p{margin:0;font-size:16px;line-height:1.25}
+.nu-journal p:first-child{font-weight:700}
+.nu-minis{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nu-mini-bloc{width:calc(50% - 6px);max-width:170px}
+.nu-mini-bloc p{margin:2px 0 0;text-align:center;font-size:15px}
+.nu-grille.mini{gap:1px;padding:2px;border-width:2px}
+.nu-grille.mini .nu-case{border-width:0;border-radius:1px}
+@media (prefers-reduced-motion:reduce){.nu-case.viseur{animation:none}}

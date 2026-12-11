@@ -1,0 +1,16 @@
+/* Faux Dico */
+.fd-mot{align-items:center;text-align:center}
+.fd-mot p{margin:0}
+.fd-mot h2{font-size:clamp(30px,9vw,44px)}
+.fd-points{letter-spacing:.4em;animation:fd-ecrit 1.2s ease-in-out infinite alternate}
+@keyframes fd-ecrit{from{opacity:.35}to{opacity:1}}
+#fd-texte{width:100%;box-sizing:border-box;font:20px/1.3 var(--texte);color:var(--encre);background:#fff;border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:10px;resize:none}
+.fd-compte{margin:0;text-align:right;font-size:15px}
+.fd-entree{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 12px;height:auto}
+.fd-entree b{font:24px var(--titre);font-weight:400}
+.fd-entree span{font-size:17px;line-height:1.2}
+.fd-rev{gap:4px}
+.fd-rev.faux{background:#fff6c9;border-color:var(--alerte)}
+.fd-etiq{display:inline-block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-left:4px}
+.fd-rev.faux .fd-etiq{color:var(--alerte)}
+@media (prefers-reduced-motion:reduce){.fd-points{animation:none}}
