@@ -1,0 +1,30 @@
+/* Rond-point panique : une scène carrée, une jauge, un gros bouton par entrée. */
+.rp-ecran{display:flex;flex-direction:column;gap:6px;min-height:380px}
+.rp-ecran .haut{align-items:baseline;gap:6px;font-size:18px}
+.rp-ecran #temps{font-size:26px;margin:0}
+.rp-jauge{display:flex;align-items:center;gap:8px;font-size:18px}
+.rp-visage{font-size:28px;line-height:1}
+.rp-barre{position:relative;flex:1;height:22px;border:3px solid var(--encre);border-radius:12px 6px 10px 8px;background:#fff;overflow:hidden}
+.rp-barre i{position:absolute;inset:0 auto 0 0;width:0;background:#7bc96f;transition:width .3s,background .3s}
+.rp-barre span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.rp-jauge.tendu .rp-barre i{background:#facc15}.rp-jauge.furieux .rp-barre i{background:#fb923c}.rp-jauge.explose .rp-barre i{background:#dc2626}
+.rp-jauge.explose{animation:rp-tremble .25s linear infinite}
+.rp-scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.rp-scene canvas{display:block;border:3px solid var(--encre);border-radius:12px 6px 10px 8px;touch-action:none}
+.rp-bulle{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--fluo);border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:3px 14px;font-size:19px;white-space:nowrap;opacity:0;pointer-events:none;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.rp-bulle.vu{animation:rp-bulle 3.2s ease-out forwards}
+.rp-renfort{margin:0;text-align:center;font-size:16px}
+.rp-cmd{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.rp-cmd.n1{grid-template-columns:1fr}.rp-cmd.n3{grid-template-columns:repeat(3,1fr)}.rp-cmd.n4{grid-template-columns:repeat(4,1fr)}
+.rp-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;font-size:20px;padding:0 8px;border-color:var(--c,var(--encre));border-width:4px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .12s,transform .08s}
+.rp-go:active{transform:scale(.96)}
+.rp-fl{font-size:30px;line-height:1}
+.rp-go em{font-style:normal;min-width:28px;height:28px;border-radius:50%;background:var(--encre);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.rp-go.vert{background:#bbf7d0}.rp-go.orange{background:#fde68a}.rp-go.rouge{background:#fecaca}
+.rp-go.vide{background:#f1f5f9;opacity:.75}.rp-go.bloc{background:#d1d5db;opacity:.8}
+.rp-cmd.n3 .rp-go b,.rp-cmd.n4 .rp-go b{display:none}
+.rp-bilan.ok{background:#d4f5d0}.rp-bilan.ko{background:#fecaca}
+@keyframes rp-tremble{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes rp-bulle{0%{opacity:0;transform:translate(-50%,-8px)}8%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rp-jauge.explose,.rp-bulle.vu{animation:none}}
+@media (max-height:640px){.rp-go{min-height:52px}}

@@ -7,11 +7,11 @@ import { ligne, chrono, rebours, pion, nom, teinte } from "../core/joueurs.js";
 import { jouer } from "../core/son.js";
 import { secouer, eclair } from "../core/anim.js";
 
-const N = 9, TOUR = 20, PLANS = 45, GLOBAL = 480;      // taille de la grille, secondes par tour, pour placer, durée max de la bataille
+const N = 9, TOUR = 20, PLANS = 90, GLOBAL = 480;      // taille de la grille, secondes par tour, pour placer, durée max de la bataille
 const FLOTTE = [["Château", 3, 2], ["Villa", 4, 1], ["Pavillon", 2, 2], ["Chalet", 3, 1], ["Cabane", 2, 1]];
 const LETTRES = "ABCDEFGHI";
 const coord = k => LETTRES[Math.floor(k / N)] + (k % N + 1);
-const loc = { tour: null, vue: null, sel: null };       // choix du joueur sur cet appareil
+const loc = { tour: null, vue: null, sel: null, cleP: "", plan: null, hs: 0 };       // choix du joueur sur cet appareil
 const memo = {};
 
 /* ---------- Plan du quartier : maisons posées au hasard, sans se toucher (il y a des rues). ---------- */
@@ -35,6 +35,45 @@ function plan() {
   return res;
 }
 
+/** Un plan est valide si les 5 maisons ont la bonne taille (tournées ou non), tiennent dans la grille et ne se touchent pas. */
+function valide(p) {
+  if (!Array.isArray(p) || p.length !== FLOTTE.length) return false;
+  const vus = new Set(), owner = new Map();
+  for (const h of p) {
+    if (!Array.isArray(h) || h.length !== 2) return false;
+    const [i, cases] = h;
+    if (!Number.isInteger(i) || i < 0 || i >= FLOTTE.length || vus.has(i) || !Array.isArray(cases)) return false;
+    vus.add(i);
+    const [, w0, h0] = FLOTTE[i];
+    if (cases.length !== w0 * h0 || new Set(cases).size !== cases.length || !cases.every(k => Number.isInteger(k) && k >= 0 && k < N * N)) return false;
+    const xs = cases.map(k => k % N), ys = cases.map(k => Math.floor(k / N)), w = Math.max(...xs) - Math.min(...xs) + 1, hh = Math.max(...ys) - Math.min(...ys) + 1;
+    if (!((w === w0 && hh === h0) || (w === h0 && hh === w0)) || w * hh !== cases.length) return false;
+    cases.forEach(k => owner.set(k, i));
+  }
+  for (const [k, i] of owner) for (const v of voisins(k)) if (owner.has(v) && owner.get(v) !== i) return false;
+  return true;
+}
+/** Les maisons d'un plan qui en touchent une autre (pour les colorer en rouge pendant le placement). */
+function conflits(plan) {
+  const owner = new Map(), mal = new Set();
+  plan.forEach(([i, cases]) => cases.forEach(k => owner.set(k, i)));
+  for (const [k, i] of owner) for (const v of voisins(k)) if (owner.has(v) && owner.get(v) !== i) mal.add(i);
+  return mal;
+}
+const boite = cases => { const xs = cases.map(k => k % N), ys = cases.map(k => Math.floor(k / N)); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs) + 1, h: Math.max(...ys) - Math.min(...ys) + 1 }; };
+const rect = (x, y, w, h) => { const c = []; for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) c.push((y + dy) * N + x + dx); return c; };
+/** Déplace la maison hs pour que son coin haut-gauche soit en k (ou la tourne), sans sortir de la grille. */
+function poser(plan, hs, { k = null, tourner = false }) {
+  return plan.map(([i, cases]) => {
+    if (i !== hs) return [i, cases];
+    const b = boite(cases); let { x, y, w, h } = b;
+    if (tourner) [w, h] = [h, w];
+    if (k !== null) { x = k % N; y = Math.floor(k / N); }
+    x = Math.max(0, Math.min(N - w, x)); y = Math.max(0, Math.min(N - h, y));
+    return [i, rect(x, y, w, h)];
+  });
+}
+
 /* ---------- État ---------- */
 const detruite = (S, id, h) => h[1].every(k => S.t[id][k] === "x");
 const vivant = (S, id) => !!S.m[id] && S.m[id].some(h => !detruite(S, id, h));
@@ -55,9 +94,9 @@ const nucleo = {
   id: "nucleo", nom: "Nucleo", resume: "Bataille navale de quartier : trouve les maisons cachées.", mode: "versus", manches: 1,
   css: "css/jeux/nucleo.css",
   aide: `<li>De 2 à 5 joueurs. Chacun a un <b>quartier secret</b> de 9 x 9 cases avec 5 maisons : Château (6 cases), Villa (4), Pavillon (4), Chalet (3), Cabane (2). Elles ne se touchent pas.</li>
-<li><b>Avant la bataille</b> : tu peux mélanger ton quartier autant que tu veux, puis tu touches « Prêt ! ».</li>
+<li><b>Avant la bataille</b> (90 s) : place tes maisons à la main (choisis une maison, touche une case pour la poser, « Tourner » pour la pivoter) ou touche « Au hasard », puis « Prêt ! ».</li>
 <li><b>À ton tour</b> : choisis l'adversaire à viser (à plus de 2 joueurs), touche une case, puis « Feu ! ». Tu as 20 secondes.</li>
-<li><b>Touché</b> : tu rejoues, et tu peux changer d'adversaire. <b>Raté</b> (ou temps écoulé) : c'est au joueur suivant.</li>
+<li><b>Touché</b> : 💥 la maison prend feu et tu rejoues (tu peux changer d'adversaire). <b>Raté</b> : une grosse croix rouge, ou temps écoulé : c'est au joueur suivant.</li>
 <li>Points : <b>1 par case touchée</b>, <b>+3</b> quand une maison est entièrement détruite, <b>+5</b> au dernier quartier debout.</li>
 <li>Un joueur dont toutes les maisons sont détruites est éliminé mais regarde la suite. La bataille s'arrête quand il ne reste qu'un quartier, ou après 8 minutes.</li>
 <li>Le plus haut score gagne la partie (1 point pour la série).</li>`,
@@ -85,6 +124,7 @@ const nucleo = {
   },
   action(S, j, m) {
     if (m.action === "melange") { if (S.etape !== "plans" || S.prets[m.id] || !S.m[m.id]) return false; S.m[m.id] = plan(); return true; }
+    if (m.action === "plan") { if (S.etape !== "plans" || S.prets[m.id] || !S.m[m.id] || !valide(m.plan)) return false; S.m[m.id] = m.plan; return true; }
     if (m.action === "pret") { if (S.etape !== "plans" || S.prets[m.id] || !S.m[m.id]) return false; S.prets[m.id] = 1; return true; }
     if (m.action !== "feu" || S.etape !== "bataille" || m.id !== S.tour) return false;
     const c = m.cible, k = Number(m.k);
@@ -92,11 +132,11 @@ const nucleo = {
     const maison = S.m[c].find(h => h[1].includes(k));
     S.t[c] = S.t[c].slice(0, k) + (maison ? "x" : "o") + S.t[c].slice(k + 1);
     S.der = c;
-    if (!maison) { journal(S, { a: m.id, c, k: "o" }); S.tour = suivant(S, m.id); }
+    if (!maison) { journal(S, { a: m.id, c, k: "o", i: k }); S.tour = suivant(S, m.id); }
     else {
       j.score++;
-      if (detruite(S, c, maison)) { j.score += 3; journal(S, { a: m.id, c, k: vivant(S, c) ? "d" : "e", h: FLOTTE[maison[0]][0] }); }
-      else journal(S, { a: m.id, c, k: "x", h: FLOTTE[maison[0]][0] });
+      if (detruite(S, c, maison)) { j.score += 3; journal(S, { a: m.id, c, k: vivant(S, c) ? "d" : "e", h: FLOTTE[maison[0]][0], i: k }); }
+      else journal(S, { a: m.id, c, k: "x", h: FLOTTE[maison[0]][0], i: k });
       if (vivants(S).length <= 1) S.fini = true;
     }
     E.fin = Date.now() + TOUR * 1000;
@@ -113,12 +153,17 @@ const nucleo = {
     const moi = E.moi.id;
     if (!S.m[moi]) return `<h2>Bataille en cours</h2><p>Tu joueras à la prochaine.</p>`;
     if (S.etape === "plans") {
-      const pret = !!S.prets[moi], nb = S.ordre.filter(id => S.prets[id]).length;
-      return `<div class="haut"><span>Ton quartier secret</span><span>${j.score} point(s)</span></div>${chrono(reste)}
-      <p>Voici où sont tes maisons. Mélange jusqu'à ce que ça te plaise !</p>
-      ${grille(S, moi, { chez: true })}
-      <p class="nu-legende">Château 6 · Villa 4 · Pavillon 4 · Chalet 3 · Cabane 2</p>
-      <div class="duo"><button id="nu-melange" ${pret ? "disabled" : ""}>🎲 Mélanger</button><button class="fort" id="nu-pret" data-son="valide" ${pret ? "disabled" : ""}>${pret ? "Prêt ✓" : "Prêt !"}</button></div>
+      const pret = !!S.prets[moi], nb = S.ordre.filter(id => S.prets[id]).length, cle = S.serie.n + "-" + S.i;
+      if (loc.cleP !== cle || !loc.plan) { loc.cleP = cle; loc.plan = S.m[moi].map(([i, c]) => [i, [...c]]); loc.hs = 0; }
+      const mal = conflits(loc.plan);
+      const puces = FLOTTE.map(([nm, w, h], i) => `<button class="nu-puce nu-maison ${mal.has(i) ? "mal" : ""}" data-h="${i}" aria-pressed="${loc.hs === i}" ${pret ? "disabled" : ""}>${nm} ${w * h}</button>`).join("");
+      return `<div class="haut"><span>Construis ton quartier</span><span>${j.score} point(s)</span></div>${chrono(reste)}
+      <p class="nu-aide">${pret ? "Quartier prêt ! On attend les autres." : "Choisis une maison, puis touche une case pour la poser (coin en haut à gauche)."}</p>
+      <div class="nu-puces">${puces}</div>
+      ${grille(S, moi, { chez: true, plan: loc.plan, pose: !pret, mal, hs: loc.hs })}
+      ${mal.size ? "<p class='nu-alerte'>Les maisons en rouge se touchent : laisse une rue entre elles !</p>" : ""}
+      <div class="duo"><button id="nu-rot" ${pret ? "disabled" : ""}>↻ Tourner</button><button id="nu-melange" ${pret ? "disabled" : ""}>🎲 Au hasard</button></div>
+      <button class="fort" id="nu-pret" data-son="valide" ${pret || mal.size ? "disabled" : ""}>${pret ? "Prêt ✓" : "Prêt !"}</button>
       <p>${nb} sur ${S.ordre.length} prêts</p>`;
     }
     const monTour = S.tour === moi && vivant(S, moi);
@@ -128,6 +173,7 @@ const nucleo = {
     const qui = S.joueurs[S.tour];
     return `<div class="haut"><span>${monTour ? "<b>À toi de jouer !</b>" : `Tour de ${qui ? pion(qui.c) + echap(qui.nom) : "?"}`}</span><span>${j.score} point(s)</span></div>
     ${chrono(reste)}
+    <p class="nu-ciel" aria-hidden="true">✈️ 💣 ☁️ 💣 ✈️</p>
     <div class="nu-puces">${puces}</div>
     ${vivant(S, moi) ? "" : "<p class='fluo'>Tes maisons sont détruites : tu regardes la suite.</p>"}
     ${loc.vue ? grille(S, loc.vue, { chez, tir: monTour && !chez }) : ""}
@@ -159,9 +205,20 @@ const nucleo = {
     app.querySelectorAll("[data-k]").forEach(b => { b.onclick = () => { loc.sel = Number(b.dataset.k); E.rendre(); }; });
     const feu = $("nu-feu");
     if (feu) feu.onclick = () => { if (loc.sel === null || !loc.vue) return; signe({ action: "feu", cible: loc.vue, k: loc.sel }); feu.disabled = true; };
-    const mel = $("nu-melange"), pret = $("nu-pret");
-    if (mel) mel.onclick = () => signe({ action: "melange" });
-    if (pret) pret.onclick = () => signe({ action: "pret" });
+    const envoyerPlan = () => { if (loc.plan && !conflits(loc.plan).size) signe({ action: "plan", plan: loc.plan }); };
+    app.querySelectorAll("[data-h]").forEach(b => { b.onclick = () => { loc.hs = Number(b.dataset.h); E.rendre(); }; });
+    app.querySelectorAll("[data-p]").forEach(b => {
+      b.onclick = () => {
+        const k = Number(b.dataset.p), h = loc.plan.find(([, c]) => c.includes(k));
+        if (h && h[0] !== loc.hs) loc.hs = h[0];                          // on touche une autre maison : on la prend en main
+        else if (!h) { loc.plan = poser(loc.plan, loc.hs, { k }); envoyerPlan(); }
+        E.rendre();
+      };
+    });
+    const rot = $("nu-rot"), mel = $("nu-melange"), pret = $("nu-pret");
+    if (rot) rot.onclick = () => { loc.plan = poser(loc.plan, loc.hs, { tourner: true }); envoyerPlan(); E.rendre(); };
+    if (mel) mel.onclick = () => { loc.plan = plan(); envoyerPlan(); E.rendre(); };
+    if (pret) pret.onclick = () => { if (loc.plan && !conflits(loc.plan).size) { signe({ action: "plan", plan: loc.plan }); signe({ action: "pret" }); } };
   },
   /** Sons et secousses quand il se passe quelque chose pendant la bataille. */
   surRendu(S) {
@@ -197,17 +254,33 @@ function soigner(S, moi) {
   if (loc.sel !== null && (!loc.vue || S.t[loc.vue][loc.sel] !== ".")) loc.sel = null;
 }
 
-/** Une grille. chez : on voit les maisons (c'est mon quartier, ou la fin de la partie). tir : les cases libres sont cliquables. */
-function grille(S, id, { chez = false, tir = false, mini = false } = {}) {
-  const t = S.t[id], maisons = S.m[id], par = new Map();
-  maisons.forEach((h, hi) => h[1].forEach(k => par.set(k, hi)));
+/** Une grille. chez : on voit les maisons (mon quartier, ou la fin de la partie). tir : les cases libres sont cliquables. pose : placement des maisons. */
+function grille(S, id, { chez = false, tir = false, mini = false, plan: pl = null, pose = false, mal = null, hs = -1 } = {}) {
+  const t = S.t[id], maisons = pl || S.m[id], par = new Map();
+  maisons.forEach(([i, cs], hi) => cs.forEach(k => par.set(k, hi)));
+  const der = S.j && S.j.length ? S.j[S.j.length - 1] : null;
   let cases = "";
   for (let k = 0; k < N * N; k++) {
-    const e = t[k], hi = par.get(k), h = hi === undefined ? null : maisons[hi], ruine = !!h && detruite(S, id, h);
+    const e = t[k], hi = par.get(k), h = hi === undefined ? null : maisons[hi], ruine = !!h && !pl && detruite(S, id, h);
     const cls = ["nu-case"];
-    if (chez && h) cls.push("maison"); if (e === "x") cls.push("touche"); if (e === "o") cls.push("rate"); if (ruine) cls.push("ruine"); if (loc.sel === k && tir) cls.push("viseur");
-    const dedans = mini ? "" : e === "x" ? "🔥" : e === "o" ? "·" : "";
-    cases += tir && e === "." ? `<button class="${cls.join(" ")}" data-k="${k}" aria-label="Viser ${coord(k)}"></button>` : `<div class="${cls.join(" ")}" aria-label="${coord(k)}${e === "x" ? " touché" : e === "o" ? " raté" : ""}">${dedans}</div>`;
+    if (h && (chez || e === "x")) {
+      cls.push("maison");
+      const meme = k2 => par.get(k2) === hi;
+      if (!(k >= N && meme(k - N))) cls.push("ht");
+      if (!(k < N * (N - 1) && meme(k + N))) cls.push("hb");
+      if (!(k % N > 0 && meme(k - 1))) cls.push("hl");
+      if (!(k % N < N - 1 && meme(k + 1))) cls.push("hr");
+      if (pose && h[0] === hs) cls.push("choisie");
+      if (pose && mal && mal.has(h[0])) cls.push("mal");
+    }
+    if (e === "x") cls.push("touche"); if (e === "o") cls.push("rate"); if (ruine) cls.push("ruine");
+    if (loc.sel === k && tir) cls.push("viseur");
+    if (der && !mini && der.c === id && der.i === k) cls.push("dernier");
+    const dedans = mini ? "" : e === "x" ? (ruine ? "🔥" : "💥") : "";
+    const lib = `${coord(k)}${e === "x" ? " touché" : e === "o" ? " raté" : ""}`;
+    cases += pose ? `<button class="${cls.join(" ")}" data-p="${k}" aria-label="${lib}"></button>`
+      : tir && e === "." ? `<button class="${cls.join(" ")}" data-k="${k}" aria-label="Viser ${coord(k)}"></button>`
+      : `<div class="${cls.join(" ")}" aria-label="${lib}">${dedans}</div>`;
   }
   return `<div class="nu-grille${mini ? " mini" : ""}${chez ? " chez" : ""}" role="group" aria-label="Quartier">${cases}</div>`;
 }

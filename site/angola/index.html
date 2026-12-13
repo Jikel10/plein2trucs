@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBFAF4">
+<title>Pour Angola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap">
+<style>
+:root{--papier:#FBFAF4;--ligne:#D5E2F2;--encre:#1F2A44;--vert:#2f9e6b;--rouge:#e8a0a0;
+--titre:'Caveat Brush','Comic Sans MS','Chalkboard SE',cursive;--texte:'Patrick Hand','Comic Sans MS','Chalkboard SE',cursive}
+*{box-sizing:border-box}
+html{background:var(--papier)}
+body{margin:0;min-height:100vh;color:var(--encre);font:22px/32px var(--texte);-webkit-text-size-adjust:100%;overflow-x:hidden;
+  background:var(--papier) repeating-linear-gradient(transparent 0 31px,var(--ligne) 31px 32px)}
+/* la mare : des canards-autocollants qui nagent derrière la lettre */
+#mare{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.nage{position:absolute;left:0;will-change:transform;animation:nage var(--d) linear infinite;animation-delay:var(--w)}
+.nage.retour{animation-direction:reverse}
+.canard{display:block;width:var(--t);height:var(--t);padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  animation:flotte var(--b) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px rgba(31,42,68,.28))}
+.canard img{display:block;width:100%;height:100%;transform:rotate(var(--r));transition:transform .2s;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.canard.miroir img{transform:rotate(var(--r)) scaleX(-1)}
+.canard.saute{animation:saute .7s cubic-bezier(.3,1.6,.5,1)}
+.coeur{position:fixed;z-index:3;font-size:26px;pointer-events:none;animation:monte 1.2s ease-out forwards}
+@keyframes nage{from{transform:translate3d(-25vw,0,0)}to{transform:translate3d(125vw,0,0)}}
+@keyframes flotte{from{transform:translateY(-6px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
+@keyframes saute{0%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-34px) rotate(180deg) scale(1.25)}100%{transform:translateY(0) rotate(360deg) scale(1)}}
+@keyframes monte{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
+/* la lettre : papier de cahier au bord déchiré */
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.lettre{position:relative;background:rgba(255,255,255,.95);padding:40px 26px 36px 44px;
+  background-image:repeating-linear-gradient(transparent 0 31px,#cfe0f7 31px 32px);background-position:0 7px;
+  box-shadow:0 6px 0 rgba(31,42,68,.12),0 14px 26px rgba(31,42,68,.18)}
+.lettre::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:var(--rouge);opacity:.8}
+h1{font:400 clamp(44px,13vw,64px)/1.05 var(--titre);margin:0 0 32px;color:var(--vert);transform:rotate(-2deg);transform-origin:left;text-shadow:2px 2px 0 rgba(31,42,68,.12)}
+p{margin:0 0 32px}
+.gros{font-family:var(--titre);font-size:30px;line-height:32px;color:var(--vert)}
+.signature{font-family:var(--titre);font-size:30px;text-align:right;margin:0;transform:rotate(-2deg)}
+.fin{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 0}
+button.couac{font:26px var(--texte);color:var(--encre);background:#FFE266;border:3px solid var(--encre);border-radius:14px 8px 12px 10px;min-height:56px;padding:0 22px;cursor:pointer;touch-action:manipulation;box-shadow:3px 3px 0 var(--encre)}
+button.couac:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--encre)}
+.petit{font-size:17px;line-height:22px;margin:0;opacity:.7;text-align:center}
+#aide{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:#FFE266;border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:4px 16px;font-size:19px;line-height:26px;opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;max-width:92vw}
+#aide.vu{opacity:1}
+.pluie{position:fixed;top:-110px;z-index:3;pointer-events:none;animation:tombe linear forwards;filter:drop-shadow(0 3px 3px rgba(31,42,68,.25))}
+@keyframes tombe{to{transform:translateY(calc(100vh + 140px)) rotate(var(--rot))}}
+@media (max-width:420px){body{font-size:21px}.lettre{padding:34px 16px 30px 34px}.lettre::before{left:22px}}
+@media (prefers-reduced-motion:reduce){.nage{animation:none;left:var(--x)}.canard{animation:none}.canard.saute{animation:none}.coeur{animation-duration:.01s}.pluie{display:none}}
+</style>
+</head>
+<body>
+<div id="mare" aria-hidden="true"></div>
+<main>
+  <article class="lettre" id="lettre">
+    <!-- TEXTE À MODIFIER LIBREMENT : chaque <p> est un paragraphe -->
+    <h1>Cher Angola,</h1>
+    <p>cette page restera disponible pour toi, qui as toujours été là pour moi. Elle n'a besoin d'aucune occasion, d'aucune date, d'aucune bonne raison. Tu pourras revenir ici un lundi pluvieux, un soir où rien ne va, ou juste pour regarder des canards qui ne font rien d'utile. Elle sera là. Comme toi, pour moi.</p>
+    <p>Tu as cette façon de rester à côté sans faire de bruit, d'écouter jusqu'au bout, de rire aux bons moments et de savoir te taire aux mauvais. Souvent tu n'as rien eu à dire de spécial : il suffisait que tu sois là, et le monde redevenait un peu plus facile à porter. Je ne te l'ai sans doute pas assez dit.</p>
+    <p>Pourquoi des canards ? Parce qu'un canard a l'air calme à la surface, alors que sous l'eau il pédale dans tous les sens. Ça m'a fait penser à toi : toujours à flot, même quand ça remue en dessous, et toujours prête à ramener quelqu'un vers le bord. Et puis ils ont la tête verte, et il faut bien avouer que ça leur va très bien.</p>
+    <p>Ce site est un joyeux fouillis de petits jeux et de détails idiots que je construis pour le plaisir. Celle-ci est la seule page qui ne se joue pas : il n'y a rien à gagner, rien à perdre, sauf peut-être un sourire. Chaque canard est un petit merci. Il y en a beaucoup, et pourtant il n'y en aura jamais assez.</p>
+    <p>Si un jour tu doutes de toi, reviens ici. Appuie sur un canard, écoute-le râler, et rappelle-toi ce que les canards savent tous : tu comptes, tu es précieuse, tu fais de la place aux autres sans jamais en prendre trop, et ça se voit bien plus que tu ne le crois. Et un canard ne ment jamais, surtout s'il a la tête verte.</p>
+    <p>Merci d'être là. Merci de l'avoir toujours été. Je ne l'oublie pas, et je ne l'oublierai pas.</p>
+    <p class="gros">Couac. 💚</p>
+    <p class="signature">Ton canard préféré</p>
+    <div class="fin"><button class="couac" id="dernier" type="button">Un dernier couac ?</button><p class="petit">(les canards aiment qu'on les touche)</p></div>
+  </article>
+</main>
+<div id="aide" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  /* 1. Autocollant : on dessine l'émoji canard, puis un bord de papier déchiré qui épouse sa forme. */
+  function autocollant(graine) {
+    var T = 200, E = 128, c = document.createElement("canvas"); c.width = c.height = T;
+    var g = c.getContext("2d");
+    var s = graine; var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    // le canard seul
+    var duck = document.createElement("canvas"); duck.width = duck.height = T;
+    var d = duck.getContext("2d");
+    d.font = E + 'px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji","Twemoji Mozilla",sans-serif';
+    d.textAlign = "center"; d.textBaseline = "middle"; d.fillText("🦆", T / 2, T / 2 + 6);
+    // sa silhouette blanche
+    var sil = document.createElement("canvas"); sil.width = sil.height = T;
+    var q = sil.getContext("2d"); q.drawImage(duck, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = "#fff"; q.fillRect(0, 0, T, T);
+    // bord : la silhouette posée tout autour, plus ou moins loin selon l'angle (déchiré = rayon irrégulier)
+    var p1 = r() * 6.28, p2 = r() * 6.28, p3 = r() * 6.28;
+    var bord = document.createElement("canvas"); bord.width = bord.height = T; var b = bord.getContext("2d");
+    for (var i = 0; i < 90; i++) {
+      var a = i / 90 * 6.2832, rr = 9 + 3 * Math.sin(3 * a + p1) + 2 * Math.sin(7 * a + p2) + 2.4 * Math.sin(17 * a + p3) + r() * 3;
+      for (var k = 1; k <= 3; k++) b.drawImage(sil, Math.cos(a) * rr * k / 3, Math.sin(a) * rr * k / 3);
+    }
+    b.drawImage(sil, 0, 0);
+    // épaisseur du papier : un liseré gris sous le bord blanc
+    var ombre = document.createElement("canvas"); ombre.width = ombre.height = T; var o = ombre.getContext("2d");
+    o.drawImage(bord, 0, 1.6); o.globalCompositeOperation = "source-in"; o.fillStyle = "#cfc8b8"; o.fillRect(0, 0, T, T);
+    g.drawImage(ombre, 0, 0); g.drawImage(bord, 0, 0); g.drawImage(duck, 0, 0);
+    return c.toDataURL("image/png");
+  }
+  var images = [autocollant(11), autocollant(4242), autocollant(98765)];
+
+  /* 2. Le couac : un petit synthé (aucun fichier son) */
+  var audio = null;
+  function couac(hauteur) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+      var t = audio.currentTime, f0 = (hauteur || 1) * rnd(430, 560);
+      [0, 0.17].forEach(function (dt, n) {
+        if (n === 1 && Math.random() < 0.4) return;
+        var o = audio.createOscillator(), fl = audio.createBiquadFilter(), v = audio.createGain();
+        o.type = "sawtooth"; o.frequency.setValueAtTime(f0 * (n ? 0.9 : 1), t + dt); o.frequency.exponentialRampToValueAtTime(f0 * 0.5, t + dt + 0.16);
+        fl.type = "bandpass"; fl.frequency.value = 1150; fl.Q.value = 2.2;
+        v.gain.setValueAtTime(0.0001, t + dt); v.gain.exponentialRampToValueAtTime(0.28, t + dt + 0.015); v.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.17);
+        o.connect(fl); fl.connect(v); v.connect(audio.destination); o.start(t + dt); o.stop(t + dt + 0.2);
+      });
+    } catch (e) {}
+  }
+
+  /* 3. La mare : des canards qui traversent l'écran en flottant */
+  var mare = $("mare"), canards = [];
+  var n = Math.max(18, Math.min(42, Math.round(innerWidth * innerHeight / 17000)));
+  for (var i = 0; i < n; i++) {
+    var t = Math.round(rnd(58, 118)), retour = Math.random() < 0.5, x = rnd(0, 100);
+    var nage = document.createElement("div"); nage.className = "nage" + (retour ? " retour" : "");
+    nage.style.top = rnd(-2, 94) + "vh";
+    nage.style.setProperty("--d", rnd(55, 130).toFixed(0) + "s"); nage.style.setProperty("--w", "-" + rnd(0, 120).toFixed(0) + "s"); nage.style.setProperty("--x", x.toFixed(0) + "vw");
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "canard" + (retour ? " miroir" : ""); bt.setAttribute("aria-label", "Un canard : touche-le");
+    bt.style.setProperty("--t", t + "px"); bt.style.setProperty("--b", rnd(1.6, 3.2).toFixed(1) + "s"); bt.style.setProperty("--r", rnd(-24, 24).toFixed(0) + "deg");
+    bt.dataset.h = (0.75 + t / 150).toFixed(2);
+    var im = new Image(); im.alt = ""; im.src = images[i % 3]; im.draggable = false; bt.appendChild(im);
+    nage.appendChild(bt); mare.appendChild(nage); canards.push(bt);
+  }
+
+  var compte = 0, aide = $("aide"), cache;
+  function dire(txt) { aide.textContent = txt; aide.classList.add("vu"); clearTimeout(cache); cache = setTimeout(function () { aide.classList.remove("vu"); }, 3200); }
+  function coeur(x, y) {
+    var h = document.createElement("div"); h.className = "coeur"; h.textContent = "💚"; h.style.left = (x - 12) + "px"; h.style.top = (y - 20) + "px";
+    document.body.appendChild(h); setTimeout(function () { h.remove(); }, 1300);
+  }
+  function touche(bt, x, y) {
+    couac(1.5 - parseFloat(bt.dataset.h) / 1.5 + 0.2); coeur(x, y);
+    bt.classList.remove("saute"); void bt.offsetWidth; bt.classList.add("saute");
+    compte++;
+    if (compte === 1) dire("Couac ! Il y en a plein d'autres.");
+    else if (compte === 10) dire("Tu es en train de réveiller tout le monde...");
+    else if (compte === 25) dire("Ils t'adorent. Ils n'osent juste pas le dire.");
+  }
+  mare.addEventListener("pointerdown", function (e) {
+    var bt = e.target.closest && e.target.closest(".canard");
+    if (bt) { e.preventDefault(); touche(bt, e.clientX, e.clientY); }
+  });
+
+  /* 4. Le dernier couac : tous les canards, et une pluie de canards */
+  $("dernier").addEventListener("click", function () {
+    dire("COUAC ! (c'est un merci, en canard)");
+    for (var i = 0; i < 7; i++) setTimeout(function () { couac(rnd(0.7, 1.5)); }, i * 190 + Math.random() * 80);
+    canards.forEach(function (c, k) { setTimeout(function () { c.classList.remove("saute"); void c.offsetWidth; c.classList.add("saute"); }, (k % 12) * 90); });
+    if (reduit) return;
+    for (var j = 0; j < 36; j++) {
+      var p = new Image(); p.src = images[j % 3]; p.alt = ""; p.className = "pluie";
+      var s = Math.round(rnd(44, 90)); p.style.width = p.style.height = s + "px"; p.style.left = rnd(0, 100) + "vw";
+      p.style.setProperty("--rot", rnd(-360, 360).toFixed(0) + "deg"); p.style.animationDuration = rnd(2.4, 4.6).toFixed(1) + "s"; p.style.animationDelay = rnd(0, 1.6).toFixed(1) + "s";
+      document.body.appendChild(p); setTimeout(function (el) { el.remove(); }.bind(null, p), 7000);
+    }
+  });
+
+  /* 5. Bords du papier déchirés, en haut et en bas de la lettre */
+  var lettre = $("lettre");
+  function dechirer() {
+    var haut = [], bas = [], pas = 14, w = lettre.offsetWidth, k = Math.ceil(w / pas), x;
+    for (x = 0; x <= k; x++) haut.push((Math.min(100, x * pas / w * 100)).toFixed(2) + "% " + (Math.random() * 7).toFixed(1) + "px");
+    for (x = k; x >= 0; x--) bas.push((Math.min(100, x * pas / w * 100)).toFixed(2) + "% calc(100% - " + (Math.random() * 7).toFixed(1) + "px)");
+    lettre.style.clipPath = "polygon(" + haut.concat(bas).join(",") + ")";
+  }
+  dechirer(); var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(dechirer, 200); });
+})();
+</script>
+</body>
+</html>

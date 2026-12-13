@@ -1,0 +1,20 @@
+/* Mini-réactions : bouton flottant en bas à droite, tiroir de 5 images, réactions qui montent. */
+#reac{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#reac[hidden]{display:none}
+#reac>*{pointer-events:auto}
+#reac-btn{width:52px;height:52px;min-height:0;padding:5px;border-radius:50%;border:3px solid var(--encre);background:#FFE266;box-shadow:2px 3px 0 var(--encre);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:.92}
+#reac-btn:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--encre)}
+#reac-btn img,#reac-tiroir img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#reac-tiroir{display:flex;gap:6px;padding:6px;background:var(--papier);border:3px solid var(--encre);border-radius:18px 8px 16px 10px;box-shadow:3px 4px 0 rgba(31,42,68,.35);animation:reac-ouvre .16s ease-out}
+#reac-tiroir[hidden]{display:none}
+#reac-tiroir button{width:50px;height:50px;min-height:0;padding:3px;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s,background .1s}
+#reac-tiroir button:hover{background:#fff4b8}
+#reac-tiroir button:active{transform:scale(1.2)}
+#reac-zone{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.reac-vol{position:absolute;left:var(--x);bottom:84px;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;animation:reac-monte 2.8s ease-out forwards;will-change:transform,opacity}
+.reac-vol img{display:block;width:64px;height:64px;object-fit:contain;transform:rotate(var(--d));filter:drop-shadow(0 3px 2px rgba(31,42,68,.3))}
+.reac-vol span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:15px/1.2 var(--texte);color:#fff;background:var(--c,var(--encre));border:2px solid var(--encre);border-radius:10px;padding:0 7px}
+@keyframes reac-monte{0%{opacity:0;transform:translateY(20px) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-34vh) scale(1)}}
+@keyframes reac-ouvre{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reac-vol{animation:reac-fondu 1.8s ease-out forwards}#reac-tiroir{animation:none}@keyframes reac-fondu{0%,80%{opacity:1}100%{opacity:0}}}
+@media (max-width:380px){#reac-tiroir button{width:44px;height:44px}}

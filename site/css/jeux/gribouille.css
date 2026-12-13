@@ -1,0 +1,16 @@
+/* Gribouille-moi */
+.gr-cat{text-align:center;align-items:center;padding:8px 12px}.gr-cat p{margin:0}.gr-cat h2{margin:0;font-size:clamp(22px,6.5vw,30px);line-height:1.1}
+.gr-cat .etiq{display:inline-block;background:var(--fluo);border:2px solid var(--encre);border-radius:10px 6px 9px 7px;padding:0 10px;font-size:18px}
+#gr-cv{display:block;width:min(100%,36vh);aspect-ratio:1;margin:0 auto;background:#fff;border:3px solid var(--encre);border-radius:12px 8px 14px 8px;touch-action:none;cursor:crosshair;box-sizing:border-box}
+.gr-outils{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.gr-outils .gr-c{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--encre)}
+.gr-outils .gr-c.sel{outline:4px solid var(--fluo);box-shadow:0 0 0 2px var(--encre)}
+.gr-outils .gr-t{min-height:0;width:38px;height:34px;padding:0;font-size:18px}.gr-outils .gr-t.sel{background:var(--fluo)}
+.gr-outils .gr-a{min-height:0;height:34px;padding:0 8px;font-size:16px}
+.gr-choix{display:grid;gap:10px}.gr-choix .choix{min-height:70px;font-size:24px}.gr-choix small{display:block;font-size:16px;opacity:.7}
+.gr-phase,.gr-indice,.gr-stat{text-align:center;margin:0;min-height:1.3em}
+.gr-indice{font:700 24px monospace;letter-spacing:2px;white-space:pre-wrap}
+.gr-form{display:flex;gap:8px}.gr-form input{flex:1;min-width:0}.gr-form button{min-height:52px;padding:0 12px}
+.gr-essais{margin:0;font-size:17px;text-align:center;min-height:1.3em}
+.gr-bravo{text-align:center;background:#d4f5d0}
+.gr-cat.dess{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:6px 10px}.gr-cat.dess p,.gr-cat.dess h2{margin:0}

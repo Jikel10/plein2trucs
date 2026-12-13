@@ -8,10 +8,11 @@ import { debloquer, jouer } from "./core/son.js";
 import { JEUX, enregistrer } from "./jeux/registre.js";
 
 import { initVoix } from "./core/voix.js";
+import { initReactions } from "./core/reactions.js";
 
 // Les jeux sont trouvés tout seuls : js/jeux/liste.json est écrit par outils/liste-jeux.mjs (lancé par Netlify à chaque mise en ligne).
 // Pour ajouter un jeu, il suffit donc de déposer son fichier dans js/jeux/. Un jeu cassé est ignoré, les autres restent jouables.
-const SECOURS = ["pif", "juge", "flop", "carrefour"];
+const SECOURS = ["pif", "juge", "flop", "rondpoint"];
 async function inscrire() {
   let liste = SECOURS;
   try { const r = await fetch("js/jeux/liste.json", { cache: "no-cache" }); if (r.ok) liste = await r.json(); } catch (e) { console.warn("p2t : liste.json illisible, liste de secours"); }
@@ -65,6 +66,7 @@ try {
 
 initUI();
 initVoix();
+initReactions();
 debloquer();
 // Chaque bouton fait un petit bruit (ou celui indiqué par data-son).
 document.addEventListener("click", e => {

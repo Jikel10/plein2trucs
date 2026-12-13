@@ -1,0 +1,8 @@
+/* Géo Baroudeur */
+.gb-mot{align-items:center;text-align:center}.gb-mot p{margin:0}
+.gb-mot h2{font-size:clamp(34px,11vw,52px);margin:2px 0}
+.gb-etape{margin:0;text-align:center;font-size:17px}
+#gb-texte{width:100%;box-sizing:border-box;font:26px var(--texte);color:var(--encre);background:#fff;border:3px solid var(--encre);border-radius:14px 8px 12px 10px;padding:10px;text-align:center}
+.gb-choix{display:grid;gap:10px}.gb-choix.quatre{grid-template-columns:1fr 1fr}
+.gb-choix .choix{min-height:64px;font-size:22px}.gb-choix.deux .choix{min-height:84px;font-size:26px}
+.gb-gagne{text-align:center;background:#d4f5d0}

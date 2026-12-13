@@ -1,0 +1,65 @@
+/* Chamboule-Cartes : cartes de papier au contour d'encre, tache de couleur dessinée à la main. */
+.ch-ecran{display:flex;flex-direction:column;gap:6px;--w:60px}
+.ch-ecran .haut{font-size:18px}.ch-ecran #temps{font-size:24px;margin:0}
+/* une carte */
+.ch-c{position:relative;display:block;width:var(--w);height:calc(var(--w)*1.46);background:#fff;border:3px solid var(--encre);border-radius:12px 6px 11px 7px;box-shadow:2px 3px 0 rgba(31,42,68,.28);overflow:hidden;color:var(--encre);text-align:left;line-height:1}
+.ch-c::before{content:"";position:absolute;inset:13% 8%;background:var(--c);border:2px solid var(--encre);border-radius:46% 54% 48% 52%/56% 44% 56% 44%;transform:rotate(-16deg)}
+.ch-c .mi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 calc(var(--w)*.6)/1 var(--titre);color:#fff;-webkit-text-stroke:calc(var(--w)*.09) var(--encre);paint-order:stroke fill;font-style:normal}
+.ch-c .co,.ch-c .cb{position:absolute;font:400 calc(var(--w)*.2)/1 var(--titre);font-style:normal;display:flex;flex-direction:column;align-items:center;min-width:calc(var(--w)*.26)}
+.ch-c .co{top:3px;left:3px}.ch-c .cb{bottom:3px;right:3px;transform:rotate(180deg)}
+.ch-c small{font-size:.8em;color:var(--c);-webkit-text-stroke:.5px var(--encre)}
+.ch-c.joker::before{background:conic-gradient(#ef5b5b 0 25%,#f7c531 0 50%,#34b27b 0 75%,#4b86e8 0);border-radius:50%;transform:none;inset:16% 10%}
+.ch-c.plus4 .mi{font-size:calc(var(--w)*.5)}
+.ch-c .mi{text-shadow:none}
+.ch-dos{background:repeating-linear-gradient(45deg,#1f2a44 0 7px,#34456f 7px 14px)}
+.ch-dos::before{display:none}
+.ch-dos i{position:absolute;inset:22% 10%;display:flex;align-items:center;justify-content:center;text-align:center;background:#FFE266;border:2px solid var(--encre);border-radius:50%;font:400 calc(var(--w)*.18)/1.05 var(--titre);transform:rotate(-12deg)}
+/* adversaires */
+.ch-adv{display:flex;gap:6px}
+.ch-puce{flex:1;min-width:0;position:relative;background:#fff;border:3px solid var(--c);border-radius:12px 6px 10px 8px;padding:3px 6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px;line-height:1.15;transition:transform .2s,background .2s}
+.ch-puce.tour{background:var(--fluo);transform:scale(1.05);box-shadow:0 0 0 3px var(--encre)}
+.ch-nom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-n{display:flex;align-items:center;gap:6px;font-size:20px}
+.ch-mini{display:block;width:16px;height:23px;border:2px solid var(--encre);border-radius:3px;background:repeating-linear-gradient(45deg,#1f2a44 0 3px,#34456f 3px 6px);box-shadow:3px 2px 0 -1px #fff,3px 2px 0 0 var(--encre)}
+.ch-cou{font-style:normal;background:#fecaca;border:2px solid var(--encre);border-radius:10px;padding:0 6px;font-size:14px}
+.ch-pris{position:absolute;inset:auto 2px -16px 2px;z-index:2;font-size:17px;min-height:34px;padding:0 4px;background:#dc2626;color:#fff;border-color:var(--encre);animation:ch-pulse .5s ease-in-out infinite alternate}
+.ch-adv:has(.ch-pris){margin-bottom:20px}
+/* la table */
+.ch-table{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 0}
+.ch-pioche{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;min-height:0;font-size:15px;--w:72px}
+.ch-pioche:not(:disabled) .ch-c{animation:ch-pulse .8s ease-in-out infinite alternate;box-shadow:0 0 0 4px var(--fluo),2px 3px 0 rgba(31,42,68,.3)}
+.ch-pioche:disabled{opacity:.7}
+.ch-centre{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ch-top{--w:92px;transform:rotate(var(--tilt))}
+.ch-top .ch-c{box-shadow:0 0 0 5px var(--c),2px 4px 0 5px rgba(31,42,68,.3)}
+.ch-coul{display:flex;align-items:center;gap:10px;background:var(--c);border:3px solid var(--encre);border-radius:18px 8px 16px 10px;padding:0 12px;font-size:20px;color:#fff;-webkit-text-stroke:3px var(--encre);paint-order:stroke fill;font-family:var(--titre)}
+.ch-ev{margin:0;text-align:center;font-size:16px;min-height:22px;border-radius:10px;padding:1px 6px}
+.ch-msg{margin:0;text-align:center;font-size:18px}.ch-msg.moi{color:#15803d}
+.ch-actions{display:flex;gap:8px;justify-content:center;min-height:0}
+.ch-actions button{min-height:48px;font-size:22px;padding:0 20px}
+.ch-coucou{background:#FFE266}.ch-coucou.urgent{background:#fb923c;animation:ch-pulse .4s ease-in-out infinite alternate}
+/* ma main */
+.ch-mains{display:flex;flex-direction:column}
+.ch-mains .ch-main:nth-child(2){padding-top:2px}
+.ch-main{display:flex;overflow-x:auto;padding:20px 22px 10px 8px;margin:0 -6px;scrollbar-width:thin;min-height:calc(var(--w)*1.46 + 30px)}
+.ch-carte{flex:0 0 auto;padding:0;border:0;background:none;min-height:0;margin-left:calc(var(--rec)*-1px);transition:transform .15s,opacity .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ch-carte:first-child{margin-left:0}
+.ch-carte.ok{transform:translateY(-16px);z-index:2}
+.ch-carte.ok .ch-c{box-shadow:0 0 0 3px var(--fluo),2px 6px 0 rgba(31,42,68,.3)}
+.ch-carte.ok:active{transform:translateY(-26px) scale(1.06)}
+.ch-carte.non{opacity:.62}.ch-carte.non .ch-c{filter:saturate(.6)}
+/* choix de la couleur d'un joker */
+.ch-voile{position:fixed;inset:0;z-index:30;background:rgba(31,42,68,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ch-choix{background:var(--papier);border:3px solid var(--encre);border-radius:18px 8px 16px 10px;padding:14px;width:min(340px,100%);display:flex;flex-direction:column;gap:10px;text-align:center}
+.ch-choix p{margin:0;font:28px var(--titre)}
+.ch-choix>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-choix>div button{background:var(--c);color:#fff;-webkit-text-stroke:3px var(--encre);paint-order:stroke fill;font:26px var(--titre);min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05}
+.ch-choix>div button span{font-size:30px}
+/* fin de main */
+.ch-reste{display:flex;flex-direction:column;gap:4px}
+.ch-minis{display:flex;flex-wrap:wrap;gap:3px;padding:0 4px}
+.ch-pm{--w:30px;display:block}.ch-pm .ch-c{border-width:2px;border-radius:6px 3px 5px 4px;box-shadow:none}
+.ch-pm .ch-c .co,.ch-pm .ch-c .cb{display:none}.ch-pm .ch-c .mi{-webkit-text-stroke-width:2px}
+@keyframes ch-pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.ch-pris,.ch-coucou.urgent,.ch-pioche:not(:disabled) .ch-c{animation:none}}
+@media (max-height:700px){.ch-ecran{--w:54px}.ch-top{--w:80px}.ch-pioche{--w:64px}}

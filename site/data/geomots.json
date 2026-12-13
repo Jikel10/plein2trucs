@@ -1,0 +1,319 @@
+{
+"pays": {
+"France": [],
+"Espagne": [],
+"Italie": [],
+"Allemagne": [],
+"Portugal": [],
+"Belgique": [],
+"Suisse": [],
+"Irlande": [],
+"Écosse": [
+"ecosse"
+],
+"Pays-Bas": [
+"hollande",
+"paysbas"
+],
+"Suède": [],
+"Norvège": [],
+"Finlande": [],
+"Islande": [],
+"Pologne": [],
+"Tchéquie": [
+"republiquetcheque",
+"tchequie",
+"tcheque"
+],
+"Hongrie": [],
+"Grèce": [],
+"Turquie": [],
+"Russie": [
+"urss"
+],
+"Serbie": [],
+"Croatie": [],
+"Égypte": [],
+"Maroc": [],
+"Algérie": [],
+"Tunisie": [],
+"Sénégal": [],
+"Nigeria": [],
+"Éthiopie": [],
+"Kenya": [],
+"Tanzanie": [],
+"Afrique du Sud": [
+"afriquedusud"
+],
+"Congo (RDC)": [
+"congo",
+"rdc",
+"zaire",
+"republiquedemocratiqueducongo",
+"rdcongo"
+],
+"Madagascar": [],
+"Chine": [],
+"Japon": [],
+"Corée du Sud": [
+"coree",
+"coreedusud"
+],
+"Inde": [],
+"Iran": [
+"perse"
+],
+"Irak": [
+"iraq"
+],
+"Yémen": [],
+"Arabie saoudite": [
+"arabie"
+],
+"Ouzbékistan": [],
+"Indonésie": [],
+"Malaisie": [],
+"Thaïlande": [],
+"Vietnam": [],
+"Australie": [],
+"Nouvelle-Zélande": [
+"nouvellezelande"
+],
+"Tonga": [],
+"Maldives": [],
+"Canada": [],
+"États-Unis": [
+"usa",
+"etatsunis",
+"amerique",
+"etatsunisdamerique",
+"us"
+],
+"Mexique": [],
+"Pérou": [],
+"Brésil": [],
+"Argentine": [],
+"Chili": [],
+"Haïti": [],
+"Groenland": [],
+"Cuba": [],
+"Colombie": []
+},
+"mots": [
+[
+"Kayak",
+"Groenland",
+"de l'inuit qajaq, la barque des chasseurs de phoques"
+],
+[
+"Sauna",
+"Finlande",
+"mot finnois, l'un des plus exportés du pays"
+],
+[
+"Boomerang",
+"Australie",
+"d'une langue aborigène de la région de Sydney"
+],
+[
+"Tsunami",
+"Japon",
+"« vague de port » en japonais"
+],
+[
+"Karaoké",
+"Japon",
+"« orchestre vide » en japonais"
+],
+[
+"Chocolat",
+"Mexique",
+"du nahuatl xocolatl, la langue des Aztèques"
+],
+[
+"Robot",
+"Tchéquie",
+"inventé en 1920 par Karel Čapek, de robota : « travail forcé »"
+],
+[
+"Ketchup",
+"Chine",
+"de ke-tsiap, une sauce de poisson fermentée du Fujian"
+],
+[
+"Kiwi",
+"Nouvelle-Zélande",
+"mot maori qui désigne l'oiseau"
+],
+[
+"Igloo",
+"Canada",
+"de l'inuktitut iglu : « maison »"
+],
+[
+"Totem",
+"Canada",
+"de l'ojibwé, une langue amérindienne"
+],
+[
+"Caribou",
+"Canada",
+"du micmac xalibu : « celui qui creuse (la neige) »"
+],
+[
+"Bayou",
+"États-Unis",
+"du choctaw bayuk : « petit cours d'eau »"
+],
+[
+"Tipi",
+"États-Unis",
+"du sioux thípi : « habiter »"
+],
+[
+"Tabou",
+"Tonga",
+"du tongien tapu : « sacré »"
+],
+[
+"Gnou",
+"Afrique du Sud",
+"d'une langue khoïkhoï"
+],
+[
+"Zombie",
+"Haïti",
+"du créole haïtien zonbi"
+],
+[
+"Yaourt",
+"Turquie",
+"du turc yoğurt"
+],
+[
+"Condor",
+"Pérou",
+"du quechua kuntur"
+],
+[
+"Mammouth",
+"Russie",
+"du russe mamont, mot venu de Sibérie"
+],
+[
+"Ski",
+"Norvège",
+"du norrois skíð : « bûche de bois »"
+],
+[
+"Ombudsman",
+"Suède",
+"mot suédois : « représentant »"
+],
+[
+"Yacht",
+"Pays-Bas",
+"du néerlandais jacht : « chasse », un bateau rapide"
+],
+[
+"Mannequin",
+"Pays-Bas",
+"du néerlandais manneken : « petit homme »"
+],
+[
+"Gong",
+"Indonésie",
+"mot javanais qui imite le son de l'instrument"
+],
+[
+"Amok",
+"Malaisie",
+"du malais amuk : « furieux »"
+],
+[
+"Algorithme",
+"Ouzbékistan",
+"de al-Khwârizmî, savant né à Khiva"
+],
+[
+"Kitsch",
+"Allemagne",
+"mot de l'allemand de Munich, vers 1870"
+],
+[
+"Guérilla",
+"Espagne",
+"« petite guerre » en espagnol, née contre Napoléon"
+],
+[
+"Vampire",
+"Serbie",
+"du serbe vampir, popularisé au XVIIIe siècle"
+],
+[
+"Mazurka",
+"Pologne",
+"danse de la région de Mazovie"
+],
+[
+"Slogan",
+"Écosse",
+"du gaélique sluagh-ghairm : « cri de guerre »"
+],
+[
+"Bazar",
+"Iran",
+"du persan bāzār : « marché »"
+],
+[
+"Okapi",
+"Congo (RDC)",
+"d'une langue de la forêt d'Ituri"
+],
+[
+"Atoll",
+"Maldives",
+"du maldivien atholhu"
+],
+[
+"Geyser",
+"Islande",
+"de Geysir, source chaude islandaise"
+],
+[
+"Cravate",
+"Croatie",
+"de Hrvat : « Croate », les soldats croates portaient un foulard au cou"
+],
+[
+"Piranha",
+"Brésil",
+"du tupi pira ânha : « poisson qui coupe »"
+],
+[
+"Moka",
+"Yémen",
+"du port de Moka, d'où partait le café"
+],
+[
+"Mousseline",
+"Irak",
+"de Mossoul, ville réputée pour ses tissus"
+],
+[
+"Gazette",
+"Italie",
+"de gazzetta, petite pièce de monnaie vénitienne"
+],
+[
+"Calicot",
+"Inde",
+"de Calicut, port du Kerala"
+],
+[
+"Bungalow",
+"Inde",
+"du hindi bangla : « du Bengale »"
+]
+]
+}

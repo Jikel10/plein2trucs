@@ -1,0 +1,33 @@
+PLOUF PLOUF - images de la grille
+=================================
+49 PNG transparents (160x160) dans ce dossier. Pour remplacer une image :
+garde EXACTEMENT le meme nom de fichier (ex. 08-david-guetta.png), PNG fond transparent, carre de preference.
+Pour changer le texte affiche, modifie "n" dans data/plouf.json.
+
+IMAGES PROVISOIRES (logos, personnes, personnages protégés ou notions floues) a remplacer par tes vraies images :
+ - 08-david-guetta.png : David Guetta (tête)
+ - 09-sprinter-blanc.png : Mercedes Sprinter blanc à ligne verte (vue de côté)
+ - 10-bob-eponge.png : Bob l'éponge
+ - 12-logo-renault.png : Logo Renault
+ - 13-spaghetti-bolo.png : Spaghetti bolognaise au parmesan râpé
+ - 14-logo-fc-barcelone.png : Logo du FC Barcelone
+ - 15-boeing-777.png : Boeing 777 de Turkish Airlines
+ - 18-emmanuel-macron.png : Emmanuel Macron
+ - 19-fromage-alpes.png : Fromage des Alpes affiné 20 ans
+ - 20-vin-rouge.png : Vin rouge sans alcool
+ - 21-spiderman.png : Tête de Spider-Man (Far From Home)
+ - 22-cleopatre.png : Cléopâtre
+ - 23-chocolat-milka.png : Tablette de chocolat Milka
+ - 24-grippe-aviaire.png : Virus de la grippe aviaire
+ - 25-repas-darwin.png : Reste du repas de midi de Darwin la veille de son mariage
+ - 26-elon-musk.png : Elon Musk
+ - 29-livre-oiseaux-nocturnes.png : Livre à tirage limité sur l'apprivoisement des oiseaux nocturnes
+ - 30-logo-friends.png : Logo de Friends
+ - 34-bouteille-coca.png : Bouteille de Coca-Cola
+ - 36-volant-ancien.png : Volant de la première voiture commercialisée au grand public
+ - 37-armee-allemande.png : Symbole de l'armée allemande (Seconde Guerre mondiale)
+ - 44-balthazar-picsou.png : Balthazar Picsou
+ - 47-jambe-deformee.png : Jambe droite légèrement déformée
+
+Les autres sont des dessins originaux ou des emojis libres (Noto).
+Note : le n°11 (logo Plein2trucs) reprend l'icone du site ; remplace-le par ton vrai logo.

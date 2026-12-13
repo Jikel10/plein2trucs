@@ -1,7 +1,7 @@
 # Plein2trucs
 
 Des mini-jeux à plusieurs, dans le navigateur (PC, Android, iPhone), gratuits.
-Jeux actuels : **Le Juste Pif** (versus), **On juge ?**, **Money Flop** et **Le carrefour infernal** (coop).
+Jeux actuels : **Le Juste Pif** (versus), **On juge ?**, **Money Flop** et **Rond-point panique** (coop).
 
 ## Comment se joue un salon
 
@@ -20,7 +20,7 @@ site/                      ← le dossier à mettre en ligne
   css/                     base.css, ecrans.css, serie.css, animations.css, jeux/…
   js/main.js               point d'entrée : liste des jeux
   js/core/                 noyau commun : salon, série de parties, réseau, écrans, sons, animations
-  js/jeux/                 un fichier par jeu (pif.js, juge.js, flop.js, carrefour.js + carrefour-moteur.js et carrefour-dessin.js) + _modele.js
+  js/jeux/                 un fichier par jeu (pif.js, juge.js, flop.js, rondpoint.js + rondpoint-moteur.js et rondpoint-dessin.js) + _modele.js
   data/                    questions et cartes (pif.json, juge.json, flop.json)
   sw.js, manifest…, icônes installation sur le téléphone
 AJOUTER-UN-JEU.md          mode d'emploi pour créer un nouveau jeu
@@ -50,9 +50,9 @@ Attention aux virgules : chaque ligne finit par une virgule, sauf la dernière. 
 
 Dans `site` : `python3 -m http.server 8123`, puis `http://localhost:8123` dans plusieurs onglets (mode essai sans Supabase).
 
-## Le carrefour infernal
-- Le moteur (`js/jeux/carrefour-moteur.js`) ne touche pas à l'écran : cartes, voitures et colère se règlent en haut du fichier (`CARTES`, constante `CHARGE` pour la difficulté globale).
-- Pour ajouter une carte : une ligne dans `CARTES` (flux par bras, probabilités de prioritaires/pannes/bus/piétons, bras fermés) et son décor dans `decor()` de `carrefour-dessin.js`.
+## Rond-point panique
+- Le moteur (`js/jeux/rondpoint-moteur.js`) ne touche pas à l'écran : cartes, voitures et colère se règlent en haut du fichier (`CARTES`, constante `CHARGE` pour la difficulté globale).
+- Pour ajouter une carte : une ligne dans `CARTES` (flux par bras, probabilités de prioritaires/pannes/bus/piétons, bras fermés) et son décor dans `decor()` de `rondpoint-dessin.js`.
 
 ## Version 3
 - **Jeux ajoutés sans toucher au reste** : voir `AJOUTER-UN-JEU.md`.

@@ -6,6 +6,7 @@ import { REGLES as R, lire, ecrire, effacer } from "./reglages.js";
 import { ouvrir } from "./reseau.js";
 import { libre } from "./joueurs.js";
 import { voixRecue, quitterVoix } from "./voix.js";
+import { reactionRecue } from "./reactions.js";
 
 /* ---------- Messages ---------- */
 /** Signe de vie + ce que le joueur a saisi. L'hôte se traite lui-même. */
@@ -75,6 +76,7 @@ export function traiter(m) {
 
 export function recevoir(m) {
   if (m && m.t === "voix") { voixRecue(m); return; }
+  if (m && m.t === "react") { reactionRecue(m); return; }
   if (m && m.t === "plein") {
     if (m.pour === E.moi.id) { quitter(); E.message = "Salon complet : 5 coussins, 5 joueurs."; E.rendre(); }
     return;

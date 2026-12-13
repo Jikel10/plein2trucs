@@ -1,0 +1,17 @@
+/* Plouf plouf */
+.pl-grille{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%;max-width:520px;margin:0 auto;box-sizing:border-box}
+.pl-c{position:relative;aspect-ratio:1;padding:0;margin:0;min-height:0;border:2px solid var(--encre);border-radius:7px 5px 8px 5px;background:#fff;overflow:hidden;display:block;font:inherit}
+.pl-c img{width:86%;height:86%;object-fit:contain;position:absolute;inset:7%;pointer-events:none;-webkit-user-drag:none}
+.pl-c.dos{background:repeating-linear-gradient(45deg,#ffd84d 0 6px,#ffe98a 6px 12px)}
+.pl-c.dos::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(14px,5vw,26px) var(--titre,var(--texte));color:var(--encre);opacity:.55}
+.pl-c.moi{outline:4px solid var(--encre);outline-offset:-1px;background-color:#fff6c8}
+.pl-c .voile{position:absolute;inset:0;pointer-events:none}
+.pl-c.bon .voile{background:rgba(40,190,70,.55)}.pl-c.mauvais .voile{background:rgba(230,50,50,.55)}
+.pl-c.bon{border-width:3px}
+.pl-c .pions{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0;line-height:1;z-index:2}
+.pl-grille .pl-c .pions .pion{width:18px!important;height:18px!important;min-width:0;font-size:15px!important;background:#fffffff0;text-shadow:none;margin:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;line-height:1}
+.pl-c.moi::after{display:none}.pl-c .moi-pion{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.pl-grille .pl-c .moi-pion .pion{width:26px!important;height:26px!important;font-size:22px!important;margin:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;line-height:1}
+.pl-cible{text-align:center;align-items:center}.pl-cible p{margin:0}
+.pl-cible h2{font-size:clamp(22px,6.4vw,32px);margin:2px 0;line-height:1.1}
+.pl-memo h2{font-size:clamp(22px,7vw,32px);text-align:center;margin:4px 0}
