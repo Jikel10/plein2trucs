@@ -1,0 +1,23 @@
+/* Mytho : une boîte en carton dont le couvercle se soulève. */
+.my-titre{text-align:center;margin:2px 0;font-size:clamp(24px,7vw,32px);line-height:1.1}
+.my-info{margin:0;text-align:center;font-size:17px}
+.my-secret{text-align:center;background:#fff6c9}.my-secret p{margin:0}
+.my-boite{position:relative;width:min(58vw,230px);margin:0 auto}
+.my-boite svg{display:block;width:100%;height:auto;overflow:visible}
+.my-couv{transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-origin:100px 60px}
+.my-boite.ouverte .my-couv{transform:translate(52px,-34px) rotate(32deg)}
+.my-contenu{position:absolute;left:0;right:0;top:-6%;height:56%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;z-index:1}
+.my-obj{font-size:clamp(46px,14vw,70px);line-height:1;opacity:0;transform:translateY(40%) scale(.3);transition:opacity .35s .15s,transform .5s .15s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.my-obj.vide{font-size:clamp(34px,10vw,52px);opacity:0}
+.my-boite.ouverte .my-obj{opacity:1;transform:none}
+.my-boite.ouverte .my-obj:not(.vide){animation:my-brille 1s ease-in-out .7s infinite alternate}
+.my-boite.ouverte .my-obj.vide{opacity:.8}
+@keyframes my-brille{from{filter:drop-shadow(0 0 0 #ffe266)}to{filter:drop-shadow(0 0 10px #ffd21f)}}
+.my-vote{display:flex;flex-direction:column;align-items:center;min-height:78px;font-size:24px;border-radius:16px 8px 14px 10px;touch-action:manipulation}
+.my-vote small{font:16px var(--texte);opacity:.8}
+.my-vote.laisser{background:#d4f5d0}.my-vote.echanger{background:#ffe0c2}
+.my-vote:active{transform:scale(.97)}
+.my-vot{animation:my-entre .35s ease-out both;animation-delay:calc(var(--i)*.15s + .4s)}
+.my-vot.ok .ligne{background:#d4f5d0}.my-vot.ko .ligne{background:#fecaca}
+@keyframes my-entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.my-couv,.my-obj{transition:none}.my-vot{animation:none}.my-boite.ouverte .my-obj:not(.vide){animation:none}}
