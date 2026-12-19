@@ -14,6 +14,7 @@ let revVue = null; // pour entendre les liasses posées par les autres
 const flop = {
   id: "flop", nom: "Money Flop", resume: "Misez ensemble. La trappe a faim.", mode: "equipe", manches: 8,
   donnees: "data/flop.json", css: "css/jeux/flop.css", D: [],
+  conseil: "🗣️ Discutez à voix haute pour décider ensemble : appel vocal ou même pièce, c'est le meilleur mode. La trappe, elle, n'écoute pas.",
   aide: `<li>Jeu en <b>équipe</b> : 10 liasses de 10 000 faux euros, 8 questions de 60 secondes.</li>
 <li><b>+</b> pose une liasse sur une réponse, <b>−</b> la reprend. La couleur montre qui l'a posée.</li>
 <li>Au moins une réponse doit rester <b>vide</b>. Une liasse non posée à la fin est perdue.</li>

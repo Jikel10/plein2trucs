@@ -9,6 +9,8 @@ const MIN = 8, MAX = 140, ECRIRE = 50, VOTER = 25;
 const loc = { cle: "", texte: "" };                                 // texte en cours d'écriture, gardé si l'écran est redessiné
 
 const joueurs = S => Object.entries(S.joueurs).filter(([, j]) => j.joue);
+/** Majuscule au début et point à la fin si besoin (pour éviter les erreurs bêtes qui trahissent le faux mot). */
+export const soigne = t => { t = t.replace(/\s+/g, " ").trim(); if (!t) return t; t = t[0].toLocaleUpperCase("fr") + t.slice(1); return /[.!?…»"]$/.test(t) ? t : t + "."; };
 const present = (S, id) => { const j = S.joueurs[id]; return !!j && j.la && !j.parti; };
 
 /** Passe à l'étape « vote » : mélange la définition de l'auteur avec 3 vrais mots. */
@@ -25,6 +27,7 @@ function passerAuVote(S, texte, secours) {
 const fauxdico = {
   id: "fauxdico", nom: "Faux Dico", resume: "Invente une définition crédible, ou démasque le mot qui n'existe pas.", mode: "versus", manches: 6,
   donnees: "data/dico.json", css: "css/jeux/fauxdico.css", D: { reels: [], faux: [] },
+  conseil: "🤫 L'auteur reste muet et poker face : pas de rire ni de clin d'œil ! Les autres votent chacun de leur côté, puis on débat après la révélation.",
   aide: `<li>De 2 à 5 joueurs. Chacun est <b>auteur</b> à son tour (deux fois si vous êtes 2 ou 3).</li>
 <li>L'auteur reçoit <b>un mot qui n'existe pas</b> et écrit en 50 secondes une définition qui a l'air vraie.</li>
 <li>Les autres voient alors 4 mots avec leur définition : <b>3 vrais mots</b> et celui de l'auteur. Il faut repérer <b>le mot inventé</b> (25 secondes).</li>
@@ -56,7 +59,7 @@ const fauxdico = {
       if (S.etape !== "ecrire" || m.id !== S.auteur) return false;
       const t = String(m.texte || "").replace(/\s+/g, " ").trim().slice(0, MAX);
       if (t.length < MIN) return false;
-      passerAuVote(S, t, false); return true;
+      passerAuVote(S, soigne(t), false); return true;
     }
     if (m.action || S.etape !== "voter" || m.id === S.auteur || !/^[0-3]?$/.test(m.rep)) return false;
     if (j.rep === m.rep && j.ok === !!m.ok) return false;
@@ -83,13 +86,15 @@ const fauxdico = {
         const f = fauxdico.D.faux[S.ids[S.i].f];
         return `${haut}<div class="carte fd-mot"><p>Ce mot n'existe pas :</p><h2>${echap(f[0])}</h2><p>Écris sa définition. Elle doit avoir l'air vraie !</p></div>
         <textarea id="fd-texte" maxlength="${MAX}" rows="4" placeholder="Ex : « ${echap(f[1].split(" ").slice(0, 4).join(" "))}... »"></textarea>
-        <p class="fd-compte"><span id="fd-n">0</span> / ${MAX} caractères (au moins ${MIN})</p>
+        <p class="fd-compte"><span id="fd-n">0</span> / ${MAX} caractères (au moins ${MIN}). La majuscule et le point final sont ajoutés tout seuls.</p>
         <button class="fort" id="fd-envoi" data-son="valide">Envoyer ma définition</button>`;
       }
       return `${haut}<div class="carte fd-mot"><p>${aut ? pion(aut.c) + echap(aut.nom) : "L'auteur"} invente une définition pour un mot qui n'existe pas...</p><h2 class="fd-points" aria-hidden="true">✎ ✎ ✎</h2><p>Prépare ton œil de lynx : tu devras démasquer le faux mot parmi de vrais mots !</p></div>`;
     }
     const prets = tous.filter(([id, p]) => p.joue && p.la && id !== S.auteur && p.ok).length, nb = tous.filter(([id, p]) => p.joue && p.la && id !== S.auteur).length;
-    if (moi === S.auteur) return `${haut}<div class="carte fd-mot"><p>Ta définition est partie !</p><h2>${echap(S.entrees[S.fauxIdx].m)}</h2><p>Les autres cherchent le faux mot : ${prets} sur ${nb} ont voté.</p></div>`;
+    if (moi === S.auteur) return `${haut}<h2>Les autres cherchent ton faux mot...</h2>
+    ${S.entrees.map((e, k) => `<div class="carte fd-entree fd-vu${k === S.fauxIdx ? " mien" : ""}"><b>${echap(e.m)}${k === S.fauxIdx ? ' <span class="fd-etiq">← ton faux mot</span>' : ""}</b><span>${echap(e.d)}</span></div>`).join("")}
+    <div class="carte fd-mot"><p>${prets} sur ${nb} ont voté.</p></div>`;
     const b = E.brouillon;
     return `${haut}<h2>Lequel de ces mots n'existe pas ?</h2>
     ${S.entrees.map((e, k) => `<button class="choix fd-entree" data-v="${k}" aria-pressed="${b.rep === String(k)}" ${b.ok ? "disabled" : ""}><b>${echap(e.m)}</b><span>${echap(e.d)}</span></button>`).join("")}
@@ -135,8 +140,8 @@ const fauxdico = {
     ta.value = loc.texte; $("fd-n").textContent = ta.value.length;
     ta.oninput = () => { loc.texte = ta.value; $("fd-n").textContent = ta.value.length; };
     envoi.onclick = () => {
-      const t = ta.value.replace(/\s+/g, " ").trim();
-      if (t.length < MIN) { ta.focus(); envoi.textContent = `Encore un peu (au moins ${MIN} caractères)`; setTimeout(() => { envoi.textContent = "Envoyer ma définition"; }, 1800); return; }
+      const t = soigne(ta.value);
+      if (ta.value.trim().length < MIN) { ta.focus(); envoi.textContent = `Encore un peu (au moins ${MIN} caractères)`; setTimeout(() => { envoi.textContent = "Envoyer ma définition"; }, 1800); return; }
       signe({ action: "def", texte: t });
       envoi.disabled = true; envoi.textContent = "Envoyée !";
       setTimeout(() => { envoi.disabled = false; envoi.textContent = "Envoyer ma définition"; }, 4000);

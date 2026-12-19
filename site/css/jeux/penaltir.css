@@ -1,0 +1,30 @@
+/* Penaltir : but vu de face. Tout est animé par transform (fluide). */
+.pe-duel{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:18px;text-align:center}
+.pe-duel b{font-weight:400;opacity:.6;font-size:15px}
+.pe-info{margin:0;text-align:center;font-size:17px}.pe-regle{font-size:14px;opacity:.75}
+.pe-scene{position:relative;width:100%;max-width:440px;aspect-ratio:300/190;margin:0 auto;border:3px solid var(--encre);border-radius:14px 8px 12px 10px;overflow:hidden;background:#bfe3f5;box-sizing:border-box;contain:layout paint}
+.pe-fond{position:absolute;inset:0;width:100%;height:100%}
+.pe-zones{position:absolute;left:15.3%;top:18.9%;width:69.3%;height:60%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;z-index:2}
+.pe-z{position:relative;display:flex;align-items:center;justify-content:center;margin:0;padding:0;min-height:0;border:2px dashed rgba(31,42,68,.55);border-radius:8px;background:rgba(255,255,255,.18);font:inherit;color:var(--encre)}
+.pe-z b{font:400 clamp(20px,7vw,32px) var(--titre,var(--texte));-webkit-text-stroke:3px #fff;paint-order:stroke fill;line-height:1}
+.pe-z.v1 b{color:#475569}.pe-z.v2 b{color:#d97706}.pe-z.v3 b{color:#dc2626}
+.pe-z.v3{background:rgba(250,204,21,.28);border-color:#b45309}
+button.pe-z{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s}
+button.pe-z:active{transform:scale(.95)}
+.pe-z.vise{background:rgba(255,226,102,.7);border:3px solid var(--encre);transform:scale(1.04)}
+.pe-z.plonge{background:rgba(147,197,253,.75);border:3px solid var(--encre);transform:scale(1.04)}
+.pe-m{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:clamp(14px,4.4vw,22px);line-height:1}
+.pe-z.but{background:rgba(74,222,128,.6);border:3px solid #15803d}
+.pe-z.arret{background:rgba(248,113,113,.55);border:3px solid #b91c1c}
+.pe-z.gant:not(.tir){background:rgba(147,197,253,.6);border:3px solid var(--encre)}
+.pe-gardien,.pe-tireur,.pe-balle,.pe-tampon{position:absolute;z-index:3;pointer-events:none;will-change:transform}
+.pe-gardien{z-index:1;width:15%;transform:translate(-50%,-50%);aspect-ratio:40/56}
+.pe-gardien svg,.pe-tireur svg{width:100%;height:100%;display:block;overflow:visible}
+.pe-tireur{left:34%;top:70%;width:11%;aspect-ratio:40/56;z-index:4}
+.pe-balle{width:9%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,6vw,30px);line-height:1;transform:translate(-50%,-50%) scale(.8);z-index:5}
+.pe-tampon{left:50%;top:14%;font:400 clamp(26px,9vw,48px) var(--titre,var(--texte));color:#fff;-webkit-text-stroke:5px var(--encre);paint-order:stroke fill;transform:translate(-50%,-50%) rotate(-6deg);white-space:nowrap;z-index:6;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.pe-tampon.but{color:#4ade80}.pe-tampon.arret{color:#f87171}
+/* gardien qui guette pendant le choix */
+.pe-scene:not(:has(.pe-tampon)) .pe-gardien{animation:pe-guette 1.1s ease-in-out infinite alternate}
+@keyframes pe-guette{from{transform:translate(-50%,-50%) translateX(-6px)}to{transform:translate(-50%,-50%) translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.pe-scene:not(:has(.pe-tampon)) .pe-gardien{animation:none}}

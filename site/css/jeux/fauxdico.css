@@ -14,3 +14,5 @@
 .fd-etiq{display:inline-block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-left:4px}
 .fd-rev.faux .fd-etiq{color:var(--alerte)}
 @media (prefers-reduced-motion:reduce){.fd-points{animation:none}}
+
+.fd-vu{cursor:default;gap:2px}.fd-vu b{font:24px var(--titre);font-weight:400}.fd-vu span{font-size:17px;line-height:1.2}.fd-vu.mien{background:#fff6c9;border-color:var(--alerte)}

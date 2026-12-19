@@ -64,6 +64,7 @@ function lancer() { if (!loc.boucle) tourne(); }
 const grib = {
   id: "gribouille", nom: "Gribouille-moi", resume: "Un dessine, les autres devinent avant la fin du temps.", mode: "equipe", manches: 5,
   donnees: "data/gribouille.json", css: "css/jeux/gribouille.css", D: { mots: [] },
+  conseil: "🗣️ Les devineurs peuvent crier leurs idées en appel ou en présentiel. Le dessinateur, lui, reste muet et ne mime pas !",
   aide: `<li>5 manches. À chaque manche, un joueur différent <b>dessine</b>, les autres <b>devinent</b>.</li>
 <li>Le dessinateur choisit un mot parmi <b>3</b> (8 s), puis dessine pendant <b>25 s</b> avec 8 couleurs et 2 tailles de pinceau (il peut annuler ou tout effacer).</li>
 <li>Les autres voient le dessin en direct et ont <b>15 s de plus</b> pour deviner. La <b>catégorie</b> du mot est affichée en haut. Dans les <b>5 dernières secondes</b>, la première lettre et le nombre de lettres apparaissent.</li>

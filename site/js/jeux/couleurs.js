@@ -28,6 +28,7 @@ const grille = (choisi, bloque, marques) => `<div class="cc-grille" role="group"
 const couleurs = {
   id: "couleurs", nom: "Coucouleurs", resume: "Quelle couleur pour ce mot ? Pensez pareil !", mode: "equipe", manches: 7,
   donnees: "data/couleurs.json", css: "css/jeux/couleurs.css", D: [],
+  conseil: "🤫 Ne dis pas ta couleur avant de valider : sinon ce n'est plus de la télépathie. Parlez-en seulement après la révélation.",
   aide: `<li>Jeu en <b>équipe</b>, de 2 à 5 joueurs. 7 manches de 15 secondes.</li>
 <li>Un <b>mot</b> s'affiche (ce n'est jamais un objet « de couleur » : « gourde », pas « banane »).</li>
 <li>Chacun touche, en secret, <b>la teinte</b> qui lui semble la plus juste dans la palette, puis <b>Valider</b>. Tu peux changer tant que la manche n'est pas finie.</li>

@@ -1,5 +1,5 @@
 /* Mini-réactions : bouton flottant en bas à droite, tiroir de 5 images, réactions qui montent. */
-#reac{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#reac{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 56px);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #reac[hidden]{display:none}
 #reac>*{pointer-events:auto}
 #reac-btn{width:52px;height:52px;min-height:0;padding:5px;border-radius:50%;border:3px solid var(--encre);background:#FFE266;box-shadow:2px 3px 0 var(--encre);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:.92}

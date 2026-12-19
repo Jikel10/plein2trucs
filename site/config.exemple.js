@@ -3,7 +3,11 @@
 // Ne mets JAMAIS ici la clé secrète (« secret » ou « service_role »).
 window.P2T_CONFIG = {
   url: "",
-  cle: ""
+  cle: "",
+  // Suggestions : ton numéro WhatsApp au format international sans + (ex. "261340000000") : le bouton ouvre WhatsApp avec le message prêt.
+  whatsapp: "",
+  // Ou un lien Google Forms / Google Docs ouvert en secours :
+  formulaire: ""
   // Facultatif : relais TURN pour le chat vocal sur les réseaux qui bloquent la connexion directe (voir GITHUB.md).
   // turn: [{ urls: "turn:exemple.com:3478", username: "...", credential: "..." }]
 };

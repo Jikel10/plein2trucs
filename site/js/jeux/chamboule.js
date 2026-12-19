@@ -88,6 +88,7 @@ const moinsDePoints = S => S.u.ordre.slice().sort((a, b) => pts(S, a) - pts(S, b
 
 const chamboule = {
   id: "chamboule", nom: "Chamboule-Cartes", resume: "Pose toutes tes cartes avant les autres !", mode: "versus", manches: MANCHES, css: "css/jeux/chamboule.css", sansSuspense: true,
+  conseil: "🤫 Cache ton écran en présentiel et ne dis pas ce que tu as en main. En appel vocal, tu peux bluffer à volonté.",
   aide: `<li>De 2 à 5 joueurs, <b>2 mains</b> par partie. Chacun reçoit 7 cartes. Le but : <b>être le premier à n'avoir plus aucune carte</b>.</li>
 <li><b>À ton tour</b>, pose une carte de la <b>même couleur</b> ou du <b>même symbole</b> que la carte du dessus. Les cartes jouables sont soulevées : touche-en une pour la poser. Rien à jouer ? Touche la <b>pioche</b>.</li>
 <li>Quatre couleurs, reconnaissables aussi à leur signe : Corail ♥, Soleil ★, Menthe ♣, Lagon ◆.</li>
@@ -166,7 +167,7 @@ const chamboule = {
     const cw = rangs.length > 1 ? 46 : 56, rec = r => (r.length > 1 ? Math.max(0, Math.min(36, Math.ceil((r.length * cw - dispo) / (r.length - 1)))) : 0);
     const adv = u.ordre.filter(id => id !== moi).map(id => {
       const p = S.joueurs[id], n = u.mains[id].length, t = u.tour === id, flag = u.expose && u.expose.id === id && u.expose.n === u.nc;
-      return `<div class="ch-puce${t ? " tour" : ""}" ${style(p.c)}><span class="ch-nom">${t ? "▶ " : ""}${pion(p.c)}${echap(p.nom)}</span>
+      return `<div class="ch-puce${t ? " tour" : ""}" data-id="${id}" ${style(p.c)}><span class="ch-nom">${t ? "▶ " : ""}${pion(p.c)}${echap(p.nom)}</span>
         <span class="ch-n"><i class="ch-mini"></i><b>${n}</b></span>${n === 1 && u.cri[id] ? `<em class="ch-cou">COUCOU !</em>` : ""}${flag ? `<button class="ch-pris" data-pris="${id}">Pris !</button>` : ""}</div>`;
     }).join("");
     const msg = tonTour
@@ -233,12 +234,20 @@ const chamboule = {
     if (memo.n === undefined) { memo.n = u.ev.n; memo.tour = u.tour; return; }
     if (u.ev.n > memo.n) {
       const e = u.ev; memo.n = e.n;
+      const lieu = id => id === moi ? document.querySelector(".ch-mains") : document.querySelector(`.ch-puce[data-id="${id}"]`);
+      const pioche = $("ch-pioche"), top = $("ch-top");
+      let attente = 0;
       if (e.k === "jouer") {
-        son("carte"); const t = $("ch-top"); if (t) t.animate([{ transform: "translateY(-60px) scale(1.5) rotate(-20deg)", opacity: .2 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.2,1.3,.5,1)" });
-        if (e.x && e.b === moi) { son("pris"); secouer(); }
-      } else if (e.k === "pioche") son("pioche");
-      else if (e.k === "cri") son("coucou");
-      else if (e.k === "pris") { son("pris"); if (e.b === moi) secouer(); }
+        son("carte"); attente = 230;
+        voler(face(e.c), lieu(e.a), top, { t: 230, rot: (Math.random() * 30 - 15) });
+        if (top) top.animate([{ transform: `rotate(var(--tilt)) scale(1.18)`, opacity: .0 }, { transform: `rotate(var(--tilt)) scale(1.18)`, opacity: 1, offset: .01 }, { transform: "rotate(var(--tilt))" }], { duration: 260, delay: 215, fill: "backwards", easing: "ease-out" });
+        const c = e.c[1];
+        if (c === "r") setTimeout(() => { son("demi"); const sens = document.querySelector(".ch-sens"); if (sens) sens.animate([{ transform: "rotate(0)" }, { transform: `rotate(${(u.sens > 0 ? 1 : -1) * 360}deg)` }], { duration: 500, easing: "ease-in-out" }); }, 200);
+        if (c === "b" && e.b) setTimeout(() => { son("bloque"); const l = lieu(e.b); if (l) l.animate([{ transform: "rotate(0)" }, { transform: "rotate(-4deg)" }, { transform: "rotate(4deg)" }, { transform: "none" }], { duration: 350 }); }, 220);
+        if (e.x && e.b) { for (let k = 0; k < Math.min(e.x, 4); k++) setTimeout(() => { son("pioche"); voler(dos(), pioche, lieu(e.b), { t: 320, petit: true }); }, 260 + k * 110); if (e.b === moi) setTimeout(() => { son("pris"); secouer(); }, 300); }
+      } else if (e.k === "pioche") { son("pioche"); voler(e.a === moi ? face(e.c) : dos(), pioche, lieu(e.a), { t: 320 }); }
+      else if (e.k === "cri") { son("coucou"); const l = lieu(e.a); if (l) l.animate([{ transform: "scale(1.15)" }, { transform: "none" }], { duration: 350, easing: "ease-out" }); }
+      else if (e.k === "pris") { son("pris"); if (e.b === moi) secouer(); for (let k = 0; k < 2; k++) setTimeout(() => voler(dos(), pioche, lieu(e.b), { t: 320, petit: true }), k * 120); }
       const ev = $("ch-ev"); if (ev) ev.animate([{ transform: "scale(1.12)", background: "#FFE266" }, { transform: "none" }], { duration: 400 });
     }
     if (u.tour !== memo.tour) { memo.tour = u.tour; if (u.tour === moi) { son("ding"); if (navigator.vibrate) navigator.vibrate(40); } }
@@ -255,6 +264,17 @@ const chamboule = {
 };
 
 /* ---------- Affichage ---------- */
+/** Une carte qui vole d'un endroit à un autre (élément fixe temporaire, animé par transform : fluide). */
+function voler(html, de, vers, { t = 300, rot = 0, petit = false } = {}) {
+  if (!de || !vers || !de.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const a = de.getBoundingClientRect(), b = vers.getBoundingClientRect(), w = petit ? 44 : 64;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - w * .73, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - w * .73;
+  const el = document.createElement("div");
+  el.className = "ch-vol"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `--w:${w}px;left:${x0}px;top:${y0}px`; el.innerHTML = html;
+  document.body.append(el);
+  const an = el.animate([{ transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 }, { transform: `translate(${(x1 - x0) / 2}px,${(y1 - y0) / 2 - 24}px) rotate(${rot / 2}deg) scale(1.15)`, offset: .5 }, { transform: `translate(${x1 - x0}px,${y1 - y0}px) rotate(${rot}deg) scale(.95)`, opacity: .9 }], { duration: t, easing: "cubic-bezier(.3,.7,.4,1)", fill: "forwards" });
+  an.onfinish = () => el.remove(); setTimeout(() => el.remove(), t + 400);
+}
 const loc = { wild: null };
 const memo = {};
 const trier = (a, b) => (a[0] === "X" ? 9 : ORDRE.indexOf(a[0])) - (b[0] === "X" ? 9 : ORDRE.indexOf(b[0])) || String(a[1]).localeCompare(b[1]);
@@ -287,6 +307,8 @@ Object.assign(SONS, {
   pioche: () => { souffle(0, 0.09, 1800, 2600, 0.16); },
   coucou: () => { note(784, 0, 0.1, { type: "triangle", vol: 0.12 }); note(988, 0.11, 0.18, { type: "triangle", vol: 0.12 }); },
   pris: () => { note(200, 0, 0.12, { type: "sawtooth", vol: 0.1, vers: 110 }); note(150, 0.12, 0.18, { type: "sawtooth", vol: 0.1, vers: 80 }); },
+  demi: () => note(300, 0, 0.25, { type: "triangle", vol: 0.12, vers: 900 }),
+  bloque: () => { note(160, 0, 0.14, { type: "square", vol: 0.1, vers: 90 }); },
   ding: () => { note(1047, 0, 0.12, { type: "sine", vol: 0.1 }); }
 });
 

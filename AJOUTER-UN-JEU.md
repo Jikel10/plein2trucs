@@ -7,7 +7,7 @@
 Règles du dossier `site/js/jeux/` :
 - un fichier qui contient `export default` = un jeu ; un fichier commençant par `_` ou sans `export default` = un fichier d'aide (par exemple `_monjeu-moteur.js`) ;
 - un jeu cassé est ignoré (message dans la console), les autres restent jouables ;
-- tes sons se déclarent dans ton fichier : `import { SONS, note, souffle } from "../core/son.js"; Object.assign(SONS, { monson: () => note(440, 0, 0.1) });` (voir rondpoint.js).
+- tes sons se déclarent dans ton fichier : `import { SONS, note, souffle } from "../core/son.js"; Object.assign(SONS, { monson: () => note(440, 0, 0.1) });`.
 
 - options facultatives d'un jeu : `sansSuspense: true` coupe la musique de suspense et l'écran qui bat des 5 dernières secondes (utile si le temps est un indice, comme dans Tic Tac) ; `surRendu(S)` sert aussi à lancer un chrono local au début d'une manche.
 

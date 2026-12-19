@@ -93,6 +93,7 @@ function passer(S, k) { journal(S, { a: S.tour, k }); S.tour = suivant(S, S.tour
 const nucleo = {
   id: "nucleo", nom: "Nucleo", resume: "Bataille navale de quartier : trouve les maisons cachées.", mode: "versus", manches: 1,
   css: "css/jeux/nucleo.css",
+  conseil: "🤫 Ne dis jamais où sont tes maisons et cache ton écran en présentiel. En appel vocal, tu peux chambrer, mais sans indices !",
   aide: `<li>De 2 à 5 joueurs. Chacun a un <b>quartier secret</b> de 9 x 9 cases avec 5 maisons : Château (6 cases), Villa (4), Pavillon (4), Chalet (3), Cabane (2). Elles ne se touchent pas.</li>
 <li><b>Avant la bataille</b> (90 s) : place tes maisons à la main (choisis une maison, touche une case pour la poser, « Tourner » pour la pivoter) ou touche « Au hasard », puis « Prêt ! ».</li>
 <li><b>À ton tour</b> : choisis l'adversaire à viser (à plus de 2 joueurs), touche une case, puis « Feu ! ». Tu as 20 secondes.</li>
@@ -169,11 +170,13 @@ const nucleo = {
     const monTour = S.tour === moi && vivant(S, moi);
     soigner(S, moi);
     const adv = vivants(S).filter(id => id !== moi), chez = loc.vue === moi;
-    const puces = (monTour ? adv : [moi, ...adv]).map(id => `<button class="nu-puce" data-vue="${id}" style="--c:${teinte(S.joueurs[id].c)[0]}" aria-pressed="${loc.vue === id}">${teinte(S.joueurs[id].c)[1]} ${id === moi ? "Chez moi" : echap(S.joueurs[id].nom)}</button>`).join("");
-    const qui = S.joueurs[S.tour];
+    const dt = dernierTir(S);
+    const puces = (monTour ? adv : [moi, ...adv]).map(id => `<button class="nu-puce" data-vue="${id}" style="--c:${teinte(S.joueurs[id].c)[0]}" aria-pressed="${loc.vue === id}">${teinte(S.joueurs[id].c)[1]} ${id === moi ? "Chez moi" : echap(S.joueurs[id].nom)}${dt && dt.c === id ? '<span class="cible">🎯</span>' : ""}</button>`).join("");
+    const qui = S.joueurs[S.tour], dj = dt && S.joueurs[dt.a], dc = dt && S.joueurs[dt.c];
+    const info = dt && dj && dc ? `<p class="nu-vise-info">🎯 Dernier tir : ${pion(dj.c)}${echap(dj.nom)} a visé ${coord(dt.i)} chez ${pion(dc.c)}${dt.c === moi ? "toi" : echap(dc.nom)} (${dt.k === "o" ? "raté" : "touché"})</p>` : "";
     return `<div class="haut"><span>${monTour ? "<b>À toi de jouer !</b>" : `Tour de ${qui ? pion(qui.c) + echap(qui.nom) : "?"}`}</span><span>${j.score} point(s)</span></div>
     ${chrono(reste)}
-    <p class="nu-ciel" aria-hidden="true">✈️ 💣 ☁️ 💣 ✈️</p>
+    ${info}
     <div class="nu-puces">${puces}</div>
     ${vivant(S, moi) ? "" : "<p class='fluo'>Tes maisons sont détruites : tu regardes la suite.</p>"}
     ${loc.vue ? grille(S, loc.vue, { chez, tir: monTour && !chez }) : ""}
@@ -254,11 +257,14 @@ function soigner(S, moi) {
   if (loc.sel !== null && (!loc.vue || S.t[loc.vue][loc.sel] !== ".")) loc.sel = null;
 }
 
+/** Le dernier vrai tir (même si des tours ont été passés depuis). */
+function dernierTir(S) { for (let k = (S.j || []).length - 1; k >= 0; k--) if (S.j[k].c && S.j[k].i !== undefined) return S.j[k]; return null; }
+
 /** Une grille. chez : on voit les maisons (mon quartier, ou la fin de la partie). tir : les cases libres sont cliquables. pose : placement des maisons. */
 function grille(S, id, { chez = false, tir = false, mini = false, plan: pl = null, pose = false, mal = null, hs = -1 } = {}) {
   const t = S.t[id], maisons = pl || S.m[id], par = new Map();
   maisons.forEach(([i, cs], hi) => cs.forEach(k => par.set(k, hi)));
-  const der = S.j && S.j.length ? S.j[S.j.length - 1] : null;
+  const der = dernierTir(S);
   let cases = "";
   for (let k = 0; k < N * N; k++) {
     const e = t[k], hi = par.get(k), h = hi === undefined ? null : maisons[hi], ruine = !!h && !pl && detruite(S, id, h);

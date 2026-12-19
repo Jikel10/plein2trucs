@@ -1,0 +1,7 @@
+OUTIL IMAGES PLOUF PLOUF
+1. Double-clique sur images-plouf.html (il s'ouvre dans ton navigateur, rien n'est envoye sur internet).
+2. Glisse toutes tes photos dans le cadre. Le fichier est place automatiquement si son nom commence par le numero de la case (8.jpg) ou contient le nom (macron.jpg, tour eiffel.png).
+   Les images non reconnues : glisse-les directement sur la bonne case.
+3. Options en haut : taille, cadrage (recadrer ou image entiere), "fond blanc -> transparent" (regle la tolerance si besoin).
+4. Clique sur "Telecharger le ZIP", puis dezippe-le dans le dossier site/ de ton depot : les images du meme nom sont remplacees.
+Les cases orange sont les images provisoires a remplacer en priorite.

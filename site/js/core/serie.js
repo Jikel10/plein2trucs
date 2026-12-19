@@ -3,7 +3,7 @@
 import { E } from "./etat.js";
 import { REGLES as R } from "./reglages.js";
 import { echap } from "./outils.js";
-import { pion, nom, ligne } from "./joueurs.js";
+import { pion, nom, ligne, teinte } from "./joueurs.js";
 import { JEUX } from "../jeux/registre.js";
 
 const qui = (S, l) => l.filter(id => S.joueurs[id]).map(id => pion(S.joueurs[id].c) + echap(S.joueurs[id].nom)).join(", ");
@@ -17,10 +17,12 @@ export function suivi(S) {
     const r = se.resultats[k];
     if (!r) return `<span class="case${k === se.n ? " en-cours" : ""}">${k + 1}</span>`;
     if (S.regle === "coop") return `<span class="case ${r.gagne ? "ok" : "ko"}">${r.gagne ? "✓" : "✗"}</span>`;
-    return `<span class="case ok" title="${r.gagnants.length ? "point marqué" : "égalité"}">${r.gagnants.length ? "★" : "="}</span>`;
+    const g = r.gagnants.length === 1 && S.joueurs[r.gagnants[0]];
+    if (g) return `<span class="case vic" style="--c:${teinte(g.c)[0]}" title="Point pour ${echap(g.nom)}">${teinte(g.c)[1]}</span>`;
+    return `<span class="case ega" title="égalité">=</span>`;
   }).join("");
   const v = se.resultats.filter(r => r.gagne).length;
-  const detail = S.regle === "coop" ? `${v} victoire(s) sur ${R.VICTOIRES} nécessaires` : "1 point à chaque partie gagnée";
+  const detail = S.regle === "coop" ? `${v} victoire(s) sur ${R.VICTOIRES} nécessaires` : "1 point à chaque partie gagnée : le rond prend la couleur et le symbole du vainqueur (gris : égalité)";
   return `<div class="suivi">${cases}</div><p><small>${detail}</small></p>`;
 }
 
@@ -38,7 +40,7 @@ export function vueSalon(S, tous, hote, g, choix) {
   <p>Code du salon</p><h1 class="fluo">${echap(E.code)}</h1><button id="inviter">Inviter avec un lien</button><p>${tous.length} coussin(s) sur ${R.MAX}</p>
   ${tous.map(([id, p]) => ligne(nom(id, p), (!p.la ? "coupé" : id === S.hote ? "hôte" : "prêt") + (S.regle === "versus" ? ` · ${se.pts[id] || 0} pt` : ""), "", p.c)).join("")}
   ${Array(R.MAX - tous.length).fill(`<div class="ligne vide"><span>Coussin libre... zzz</span></div>`).join("")}
-  <div class="carte"><p>Partie ${se.n + 1} sur ${se.total}</p>${suivi(S)}<h2>${g.nom}</h2><p>${g.resume}</p>${hote && choix.length > 1 ? `<button id="changer">Changer de jeu</button>` : ""}</div>
+  <div class="carte"><p>Partie ${se.n + 1} sur ${se.total}</p>${suivi(S)}<h2>${g.nom}</h2><p>${g.resume}</p>${g.conseil ? `<p class="conseil">${echap(g.conseil)}</p>` : ""}${hote && choix.length > 1 ? `<button id="changer">Changer de jeu</button>` : ""}</div>
   ${souvenirs(S, "Gages et récompenses du salon")}
   ${hote ? `<button class="fort" id="go" ${vivants < 2 ? "disabled" : ""}>Lancer la partie ${se.n + 1}</button>${tous.length < 2 ? "<p>Il faut au moins 2 joueurs.</p>" : ""}` : "<p>L'hôte lance la partie.</p>"}
   <button id="sortir">Quitter le salon</button>`;

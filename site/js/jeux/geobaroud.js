@@ -49,6 +49,7 @@ function demarrerEtape(S, et) {
 const geo = {
   id: "geobaroud", nom: "Géo Baroudeur", resume: "D'où vient ce mot ? Trouve le pays en 3 étapes.", mode: "versus", manches: 7,
   donnees: "data/geomots.json", css: "css/jeux/geobaroud.css", D: { pays: {}, mots: [] },
+  conseil: "🤫 Garde ta réponse pour toi pendant l'étape : pas de souffle ni d'indice, même en appel ou en présentiel. On compare ensuite.",
   aide: `<li>7 manches. À chaque manche, un <b>mot compliqué</b> s'affiche : il faut trouver le <b>pays d'où il vient</b>.</li>
 <li><b>Étape 1 : écris le pays</b> (22 s). Une ou deux lettres de travers, ce n'est pas grave. Bonne réponse : <b>3 points</b>.</li>
 <li><b>Étape 2 : 4 choix</b> (12 s), pour ceux qui n'ont pas trouvé. Bonne réponse : <b>2 points</b>.</li>
@@ -95,14 +96,15 @@ const geo = {
   vueQuestion({ S, j, reste }) {
     const moi = E.moi.id, m = S.ids[S.i], mot = geo.D.mots[m.w][0], r = S.res[moi], et = S.etape;
     const haut = `<div class="haut"><span>Manche ${S.i + 1} sur ${S.ids.length}</span><span>${j.score} point(s)</span></div>${chrono(reste)}`;
-    const carte = `<div class="carte gb-mot"><p>D'où vient ce mot ?</p><h2>${echap(mot)}</h2></div>`;
-    const bandeau = `<p class="gb-etape">Étape ${["texte", "quatre", "deux"].indexOf(et) + 1} sur 3 · ${PTS[et]} point${PTS[et] > 1 ? "s" : ""}${et === "deux" ? " (ou -1 si tu te trompes)" : ""}</p>`;
+    const carte = `<div class="carte gb-mot"><span class="gb-globe" aria-hidden="true">🌍</span><p>D'où vient ce mot ?</p><h2>${echap(mot)}</h2></div>`;
+    const ETAPES = [["texte", "✍️ Écrire", "3 pts"], ["quatre", "4 choix", "2 pts"], ["deux", "2 choix", "1 pt"]], cur = ETAPES.findIndex(x => x[0] === et);
+    const bandeau = `<div class="gb-etapes" aria-label="Étape ${cur + 1} sur 3">${ETAPES.map((x, k) => `<span class="${k === cur ? "now" : k < cur ? "past" : ""}"><b>${x[1]}</b><small>${x[2]}</small></span>`).join("")}</div>${et === "deux" ? '<p class="gb-risque">⚠️ Une mauvaise réponse fait perdre 1 point</p>' : ""}`;
     const att = actifs(S).filter(([id]) => !S.res[id]), prets = att.filter(([, p]) => p.ok).length;
     if (r) return `${haut}${carte}<div class="carte gb-gagne"><h2>Trouvé ! +${r.pts}</h2><p>Tu attends les autres (${prets} sur ${att.length} ont répondu).</p></div>`;
     if (j.ok) return `${haut}${carte}${bandeau}<div class="carte"><p>Réponse envoyée, on attend les autres (${prets} sur ${att.length}).</p></div>`;
     if (et === "texte") return `${haut}${carte}${bandeau}<input id="gb-texte" type="text" maxlength="40" autocomplete="off" autocapitalize="words" placeholder="Écris un pays..."><button class="fort" id="gb-ok" data-son="valide">Valider</button>`;
     const opts = et === "quatre" ? m.q : m.d;
-    return `${haut}${carte}${bandeau}<div class="gb-choix ${et}">${opts.map((o, k) => `<button class="choix" data-v="${k}" data-son="valide">${echap(o)}</button>`).join("")}</div>`;
+    return `${haut}${carte}${bandeau}<div class="gb-choix ${et}">${opts.map((o, k) => `<button class="choix" data-v="${k}" data-son="valide"><i>${"ABCD"[k]}</i>${echap(o)}</button>`).join("")}</div>`;
   },
   vueReveal({ S, reste, hote }) {
     const r = S.revele, total = S.ids.length;

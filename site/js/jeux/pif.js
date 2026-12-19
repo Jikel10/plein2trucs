@@ -7,6 +7,7 @@ import { ligne, chrono, rebours, pastilles, pion, teinte } from "../core/joueurs
 const pif = {
   id: "pif", nom: "Le Juste Pif", resume: "Devinez le nombre. Le plus proche gagne.", mode: "versus", manches: 10,
   donnees: "data/pif.json", css: "css/jeux/pif.css", D: [],
+  conseil: "🤫 Garde ton chiffre secret jusqu'à la révélation : ne le dis pas à voix haute et ne montre pas ton écran. En appel ou en présentiel, on se chambre après la manche !",
   aide: `<li>De 2 à 5 joueurs. L'un crée un salon et donne le code aux autres.</li>
 <li>Chaque joueur a sa <b>couleur et son symbole</b> dans le salon.</li>
 <li>Chaque réponse est un <b>nombre</b>. Tape-le puis <b>Valider</b>. Tu peux le modifier tant que la manche n'est pas finie.</li>

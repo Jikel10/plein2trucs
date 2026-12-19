@@ -7,6 +7,7 @@ import { ligne, chrono, rebours, pastilles, pion, nom } from "../core/joueurs.js
 const juge = {
   id: "juge", nom: "On juge ?", resume: "Trouvez ensemble la même pire bêtise.", mode: "equipe", manches: 10, seuil: 5,
   donnees: "data/juge.json", css: "css/jeux/juge.css", D: [],
+  conseil: "🗣️ Jeu fait pour parler : en appel vocal ou en présentiel, discutez à voix haute pour vous mettre d'accord !",
   aide: `<li>Jeu en <b>équipe</b>, de 2 à 5 joueurs.</li>
 <li>2 ou 3 personnages ont fait une bêtise. Chacun vote en secret pour <b>la pire</b>, en 20 secondes.</li>
 <li>Touche une carte puis <b>Valider</b>. Tu peux changer tant que la manche n'est pas finie.</li>

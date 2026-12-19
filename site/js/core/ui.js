@@ -2,6 +2,7 @@
 import { E, hote, jeu, jeuxDe } from "./etat.js";
 import { REGLES as R, EN_LIGNE, ecrire } from "./reglages.js";
 import { $, echap, hasard, pseudo, clic } from "./outils.js";
+import { ouvrirSuggestion } from "./suggestions.js";
 import { pion, nom, ligne } from "./joueurs.js";
 import { JEUX } from "../jeux/registre.js";
 import { entrer, quitter, commencer, suivante, agir, basculer, retourSalon, changerJeu, rejouerSerie } from "./salon.js";
@@ -84,11 +85,13 @@ function vueAccueil() {
   <input id="code" maxlength="12" placeholder="PATATE-42" aria-label="Code du salon" value="${echap(E.invite)}">
   <button id="rejoindre">Rejoindre avec ce code</button>
   ${E.message ? `<p class="fluo">${echap(E.message)}</p>` : ""}
-  <a href="solo.html">Jouer seul au Juste Pif</a>`;
+  <a href="solo.html">Jouer seul au Juste Pif</a>
+  <button id="suggere">💡 Suggérer un jeu ou une modification</button>`;
 }
 const nouveauCode = () => hasard(["PATATE", "BANANE", "MOUFLE", "CACTUS", "NOUGAT", "BIDULE"]) + "-" + (10 + Math.floor(Math.random() * 90));
 function liensAccueil() {
   clic("relance", () => { E.moi.nom = pseudo(); E.moi.essais--; ecrire("p2t-moi", E.moi); rendre(); });
+  clic("suggere", ouvrirSuggestion);
   clic("creer-coop", () => entrer(nouveauCode(), true, "coop"));
   clic("creer-versus", () => entrer(nouveauCode(), true, "versus"));
   clic("rejoindre", () => {
@@ -167,7 +170,7 @@ export function initUI() {
     const S = E.S, enJeu = S && !S.attente && ["question", "reveal", "fin"].includes(S.phase);
     const g = S && JEUX[S.jeu];
     $("regles-titre").textContent = enJeu ? "Comment jouer : " + g.nom : "Comment ça marche ?";
-    $("aide-liste").innerHTML = enJeu ? g.aide + AIDE_COMMUNE : AIDE_SALON + (S && S.phase === "salon" ? `<li><b>Prochain jeu : ${g.nom}</b></li>${g.aide}` : "") + AIDE_COMMUNE;
+    $("aide-liste").innerHTML = enJeu ? g.aide + (g.conseil ? `<li>💡 ${echap(g.conseil)}</li>` : "") + AIDE_COMMUNE : AIDE_SALON + (S && S.phase === "salon" ? `<li><b>Prochain jeu : ${g.nom}</b></li>${g.aide}${g.conseil ? `<li>💡 ${echap(g.conseil)}</li>` : ""}` : "") + AIDE_COMMUNE;
     $("regles").showModal();
   };
   $("fermer").onclick = () => $("regles").close();

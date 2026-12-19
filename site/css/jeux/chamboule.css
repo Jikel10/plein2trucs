@@ -63,3 +63,7 @@
 @keyframes ch-pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.ch-pris,.ch-coucou.urgent,.ch-pioche:not(:disabled) .ch-c{animation:none}}
 @media (max-height:700px){.ch-ecran{--w:54px}.ch-top{--w:80px}.ch-pioche{--w:64px}}
+
+.ch-vol{position:fixed;z-index:50;pointer-events:none;will-change:transform;width:var(--w)}
+.ch-vol .ch-c{--w:inherit}
+.ch-puce,.ch-mains{transform-origin:center}

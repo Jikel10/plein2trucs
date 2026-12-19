@@ -36,6 +36,7 @@ function terminer(S, gagne, raison) { S.fini = true; S.gagne = gagne; S.raison =
 const cherguide = {
   id: "cherguide", nom: "Cher guide", resume: "Un joueur avance à l'aveugle, les autres lui dévoilent le chemin.", mode: "equipe", manches: 1,
   css: "css/jeux/cherguide.css",
+  conseil: "🗣️ Les guides peuvent parler librement (appel vocal ou même pièce), mais celui qui avance à l'aveugle ne regarde que son propre écran.",
   aide: `<li>Jeu en <b>équipe</b>, de 2 à 5 joueurs. À chaque partie, un joueur est <b>l'élu</b>, les autres sont <b>ses guides</b> (l'élu change à chaque partie).</li>
 <li><b>L'élu</b> est sur un damier de cases qui se ressemblent toutes. Certaines sont des <b>trappes</b>. Il avance avec les flèches (ou les boutons, ou un glissement du doigt). Les <b>crocodiles</b> remontent derrière lui : il faut se dépêcher !</li>
 <li>Atteins la <b>ligne d'arrivée</b> (en haut) pour gagner. Tomber dans une trappe coûte une vie (3 vies) et ramène à la dernière case sûre.</li>

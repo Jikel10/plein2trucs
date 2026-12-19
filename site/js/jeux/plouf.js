@@ -5,29 +5,44 @@ import { signe } from "../core/salon.js";
 import { $, echap, melange } from "../core/outils.js";
 import { ligne, chrono, rebours, pion, nom } from "../core/joueurs.js";
 
-const MEMO = 5, CHOIX = 10, N = 49;
-const loc = { cle: "", sel: -1, anim: "", charge: false };
+const MEMO = 5, CHOIX = 10, N = 49, CHARGE = 15;
+const loc = { cle: "", sel: -1, anim: "", prom: null, n: 0, pret: false };
+/** Charge et décode les 49 images (une seule fois) ; met à jour la barre de progression sans redessiner l'écran. */
+function precharger() {
+  const items = plouf.D.items;
+  if (loc.prom || !items.length) return loc.prom;
+  loc.n = 0;
+  loc.prom = Promise.all(items.map(i => { const im = new Image(); im.src = img(i.f); loc.cache = (loc.cache || []).concat(im); return (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { loc.n++; const b = document.getElementById("pl-prog"), t = document.getElementById("pl-prog-t"); if (b) b.value = loc.n; if (t) t.textContent = loc.n; }); }));
+  return loc.prom;
+}
 const actifs = S => Object.entries(S.joueurs).filter(([, j]) => j.joue && j.la && !j.parti);
 const img = f => `img/plouf/${f}`;
 
 const plouf = {
   id: "plouf", nom: "Plouf plouf", resume: "Mémorise la grille, puis retrouve où se cachait chaque image.", mode: "versus", manches: 5,
   donnees: "data/plouf.json", css: "css/jeux/plouf.css", D: { items: [] },
+  conseil: "🤫 Ne dis pas où tu penses que se trouve l'image : ça aiderait les autres. En présentiel, cache ton écran jusqu'à la révélation.",
   aide: `<li>5 manches. Une grille de <b>49 images</b> s'affiche <b>5 secondes</b> : mémorise-la !</li>
 <li>Tout se retourne, et un <b>mot</b> apparaît. Tu as <b>10 secondes</b> pour toucher la case où se trouvait cette image, puis appuie sur <b>Valider</b>.</li>
 <li>Bonne case : <b>2 points</b>, plus <b>1 point bonus</b> pour le plus rapide à valider. Mauvaise case : 0.</li>
 <li>À la fin de la manche, tout se retourne : <b>vert</b> pour la bonne case, <b>rouge</b> pour les mauvaises. Chaque joueur voit où les autres ont cliqué grâce à leur petite forme.</li>
+<li>Les images sont chargées avant le début (un petit chargement au départ), pour que les 5 secondes soient justes pour tout le monde.</li>
 <li>Les images changent de place à chaque manche. Le plus haut score gagne la partie (1 point pour la série).</li>`,
 
   preparer() { return melange(N).slice(0, 5); },      // l'image à retrouver, pour chaque manche
   duree() { return MEMO; },
   nouvelleManche(S) {
-    S.u = { cell: melange(N), etape: "memo", t: {} };  // cell[k] = numéro de l'image dans la case k
+    const premiere = S.i === 0;                         // 1re manche : on attend que chacun ait chargé les 49 images
+    S.u = { cell: melange(N), etape: premiere ? "charge" : "memo", t: {}, pret: {} };  // cell[k] = numéro de l'image dans la case k
     Object.values(S.joueurs).forEach(j => { if (j.joue) { j.rep = ""; j.ok = false; } });
-    E.fin = Date.now() + MEMO * 1000;
+    E.fin = Date.now() + (premiere ? CHARGE : MEMO) * 1000;
   },
   tic(S, t) {
     if (S.fini || !S.u) return false;
+    if (S.u.etape === "charge") {
+      if (t <= E.fin && !actifs(S).every(([id]) => S.u.pret[id])) return false;
+      S.u.etape = "memo"; E.fin = t + MEMO * 1000; return true;
+    }
     if (S.u.etape === "memo") {
       if (t <= E.fin) return false;
       S.u.etape = "choix"; E.fin = t + CHOIX * 1000;
@@ -39,6 +54,7 @@ const plouf = {
     return false;
   },
   action(S, j, m) {
+    if (m.action === "pret") { if (!S.u || S.u.etape !== "charge" || S.u.pret[m.id]) return false; S.u.pret[m.id] = 1; return true; }
     if (!S.u || S.u.etape !== "choix" || S.fini || j.ok) return false;
     const k = Number(m.k); if (!(k >= 0 && k < N)) return false;
     if (m.action === "choix") { j.rep = String(k); return true; }
@@ -78,6 +94,7 @@ const plouf = {
     const u = S.u, moi = E.moi.id, haut = `<div class="haut"><span>Manche ${S.i + 1} sur ${S.ids.length}</span><span>${j.score} point(s)</span></div>${chrono(reste)}`;
     const cle = S.serie.n + "-" + S.i;
     if (loc.cle !== cle) { loc.cle = cle; loc.sel = -1; }
+    if (u.etape === "charge") return `${haut}<div class="carte pl-cible"><p>On prépare la grille...</p><h2>Chargement des images</h2><progress id="pl-prog" max="${N}" value="${loc.n}"></progress><p><span id="pl-prog-t">${loc.n}</span> / ${N}${u.pret[moi] ? " · prêt, on attend les autres" : ""}</p></div>`;
     if (u.etape === "memo") return `${haut}<div class="pl-memo"><h2>Mémorise la grille !</h2></div>${plouf.grille(S, "face")}`;
     const it = plouf.D.items[S.ids[S.i]], att = actifs(S), prets = att.filter(([, p]) => p.ok).length;
     const carte = `<div class="carte pl-cible"><p>Où était…</p><h2>${echap(it.n)}</h2></div>`;
@@ -113,7 +130,11 @@ const plouf = {
 
   lier(c) {
     const S = c.S;
-    if (!loc.charge && plouf.D.items.length) { loc.charge = true; plouf.D.items.forEach(i => { const im = new Image(); im.src = img(i.f); }); }
+    const u = S.u, moi = E.moi.id;
+    if (S.phase === "question" && u && u.etape === "charge" && !u.pret[moi] && !loc.pret) {
+      loc.pret = true; const p = precharger();
+      if (p) p.then(() => { loc.pret = false; signe({ action: "pret" }); });
+    }
     const g = $("pl-g"); if (!g) return;
     const q = S.phase === "question" && S.u && S.u.etape === "choix" && !E.S.pause && !c.j.ok;
     if (q) g.querySelectorAll("[data-k]").forEach(b => {
@@ -123,6 +144,7 @@ const plouf = {
     if (ok) ok.onclick = () => { if (loc.sel < 0) return; const k = loc.sel; ok.disabled = true; signe({ action: "valider", k }); };
   },
   surRendu(S) {
+    if (S.jeu === "plouf" && S.phase !== "question") precharger();   // dès le salon : les images arrivent avant le début
     const g = $("pl-g"); if (!g || !g.animate) return;
     const cle = S.phase + (S.u ? S.u.etape : "") + S.serie.n + "-" + S.i;
     if (loc.anim === cle) return; loc.anim = cle;
